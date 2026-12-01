@@ -1,5 +1,5 @@
 window.BRAND_NUMBERS = {
- "scrapeDate": "30 November 2026",
+ "scrapeDate": "1 December 2026",
  "pagesAudited": 163,
  "pagesLiveChecked": 163,
  "pagesWithNumbers": 117,
