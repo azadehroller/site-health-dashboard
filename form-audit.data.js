@@ -1,7 +1,7 @@
 window.FORM_AUDIT = {
-  "auditedOn": "17 December 2026",
-  "auditedOnIso": "2026-12-17",
-  "source": "Site crawl of non-blog pages on 17 December 2026. Submission counts, views and last-submit dates are from HubSpot on 17 December 2026.",
+  "auditedOn": "18 December 2026",
+  "auditedOnIso": "2026-12-18",
+  "source": "Site crawl of non-blog pages on 18 December 2026. Submission counts, views and last-submit dates are from HubSpot on 18 December 2026.",
   "scope": "All non-blog pages. Forms outside the site footer. Footer subscribe form excluded except where it is separately embedded in the body.",
   "hubspotPortal": "3375779",
   "hubspotFormsTotal": 144,
@@ -9,7 +9,7 @@ window.FORM_AUDIT = {
     "formsInUse": 26,
     "pagesCrawled": 156,
     "placements": 34,
-    "lifetimeSubmissions": 22476,
+    "lifetimeSubmissions": 22498,
     "idleSixMonths": 6,
     "sharedForms": 6
   },
@@ -52,13 +52,13 @@ window.FORM_AUDIT = {
       "id": "calendly-conversion",
       "title": "Calendly conversion figures are meaningless",
       "severity": "warn",
-      "body": "The Calendly form shows 4 page views against 547 submissions because it never renders. Treat the submissions as completed bookings."
+      "body": "The Calendly form shows 4 page views against 549 submissions because it never renders. Treat the submissions as completed bookings."
     },
     {
       "id": "lets-chat-shared",
       "title": "Let’s chat v2 is on 4 pages",
       "severity": "warn",
-      "body": "Its 9,640 submissions cannot be split by page. Pages: /get-started/, /iaapa-europe-2026, /iaapa-expo-orlando-2026, /2026-wwa. It is embedded more than once on /iaapa-expo-orlando-2026, /iaapa-europe-2026, /2026-wwa."
+      "body": "Its 9,653 submissions cannot be split by page. Pages: /get-started/, /iaapa-europe-2026, /iaapa-expo-orlando-2026, /2026-wwa. It is embedded more than once on /iaapa-expo-orlando-2026, /iaapa-europe-2026, /2026-wwa."
     },
     {
       "id": "spam-leads-naming",
@@ -79,7 +79,7 @@ window.FORM_AUDIT = {
       "body": "Their submissions pool and cannot be attributed by form ID. English Get started Form (4); Subscribe to Blog Notifications (2); 2025 - Partnerships (2); 2026 Pulse Report  (2); 2023 - Get Started (Spam Leads) (2); Refresh2025 (2)."
     }
   ],
-  "notes": "No reliance on literal <form> tags (0 found in the served HTML). Detection covered the module options block, inline hbspt.forms.create() calls, and direct POSTs to api.hsforms.com. The global footer subscribe form is excluded except where that same form is embedded in the page body. 156 non-blog pages crawled, 26 forms, 34 placements. Freshness is counted to 17 December 2026: active is a submission in the last 30 days, slowing is under six months, stale is six to about sixteen months, dormant is longer.",
+  "notes": "No reliance on literal <form> tags (0 found in the served HTML). Detection covered the module options block, inline hbspt.forms.create() calls, and direct POSTs to api.hsforms.com. The global footer subscribe form is excluded except where that same form is embedded in the page body. 156 non-blog pages crawled, 26 forms, 34 placements. Freshness is counted to 18 December 2026: active is a submission in the last 30 days, slowing is under six months, stale is six to about sixteen months, dormant is longer.",
   "forms": [
     {
       "name": "English Get started Form",
@@ -87,10 +87,10 @@ window.FORM_AUDIT = {
       "hubspotUrl": "https://app.hubspot.com/forms/3375779/editor/20a46e0f-ec52-4e8d-ad13-a1c6bae4c8f0/edit/form",
       "band": "fresh",
       "pageCount": 4,
-      "submissions": 9640,
-      "views": 251617,
+      "submissions": 9653,
+      "views": 251719,
       "conversion": 3.83,
-      "lastSubmitted": "2026-12-17",
+      "lastSubmitted": "2026-12-18",
       "daysAgoLabel": "0d ago",
       "pages": [
         {
@@ -123,10 +123,10 @@ window.FORM_AUDIT = {
       "hubspotUrl": "https://app.hubspot.com/forms/3375779/editor/efa7bd0a-929a-4ea4-8480-1c6f77843cf2/edit/form",
       "band": "fresh",
       "pageCount": 2,
-      "submissions": 9116,
-      "views": 4687328,
+      "submissions": 9118,
+      "views": 4690498,
       "conversion": 0.19,
-      "lastSubmitted": "2026-12-17",
+      "lastSubmitted": "2026-12-18",
       "daysAgoLabel": "0d ago",
       "pages": [
         {
@@ -153,7 +153,7 @@ window.FORM_AUDIT = {
       "views": 5133,
       "conversion": 16.31,
       "lastSubmitted": "2026-12-10",
-      "daysAgoLabel": "7d ago",
+      "daysAgoLabel": "8d ago",
       "pages": [
         {
           "url": "https://www.roller.software/2025-benchmark-report",
@@ -174,7 +174,7 @@ window.FORM_AUDIT = {
       "views": 9149,
       "conversion": 8.43,
       "lastSubmitted": "2026-11-24",
-      "daysAgoLabel": "23d ago",
+      "daysAgoLabel": "24d ago",
       "pages": [
         {
           "url": "https://www.roller.software/solutions/enterprise",
@@ -191,11 +191,11 @@ window.FORM_AUDIT = {
       "hubspotUrl": "https://app.hubspot.com/forms/3375779/editor/48a28f64-ceaf-4249-90c7-fbfd7a10aec3/edit/form",
       "band": "fresh",
       "pageCount": 1,
-      "submissions": 547,
+      "submissions": 549,
       "views": 4,
       "conversion": null,
-      "lastSubmitted": "2026-12-16",
-      "daysAgoLabel": "1d ago",
+      "lastSubmitted": "2026-12-18",
+      "daysAgoLabel": "0d ago",
       "pages": [
         {
           "url": "https://www.roller.software/get-started/",
@@ -212,11 +212,11 @@ window.FORM_AUDIT = {
       "hubspotUrl": "https://app.hubspot.com/forms/3375779/editor/5cbf1aa8-f1de-4df8-8695-20efc5de8a6f/edit/form",
       "band": "fresh",
       "pageCount": 1,
-      "submissions": 510,
-      "views": 13259,
+      "submissions": 511,
+      "views": 13261,
       "conversion": 3.85,
-      "lastSubmitted": "2026-12-07",
-      "daysAgoLabel": "10d ago",
+      "lastSubmitted": "2026-12-18",
+      "daysAgoLabel": "0d ago",
       "pages": [
         {
           "url": "https://www.roller.software/2026-benchmark-report",
@@ -233,11 +233,11 @@ window.FORM_AUDIT = {
       "hubspotUrl": "https://app.hubspot.com/forms/3375779/editor/4115a5ea-9c27-4f3b-9d12-23399b3a2094/edit/form",
       "band": "fresh",
       "pageCount": 1,
-      "submissions": 217,
-      "views": 2654,
-      "conversion": 8.18,
-      "lastSubmitted": "2026-12-16",
-      "daysAgoLabel": "1d ago",
+      "submissions": 218,
+      "views": 2660,
+      "conversion": 8.2,
+      "lastSubmitted": "2026-12-18",
+      "daysAgoLabel": "0d ago",
       "pages": [
         {
           "url": "https://www.roller.software/2027-benchmark-report",
@@ -254,10 +254,10 @@ window.FORM_AUDIT = {
       "hubspotUrl": "https://app.hubspot.com/forms/3375779/editor/1ba546dd-ea89-46da-be44-be55daa12197/edit/form",
       "band": "fresh",
       "pageCount": 2,
-      "submissions": 168,
-      "views": 1140,
-      "conversion": 14.74,
-      "lastSubmitted": "2026-12-17",
+      "submissions": 170,
+      "views": 1143,
+      "conversion": 14.87,
+      "lastSubmitted": "2026-12-18",
       "daysAgoLabel": "0d ago",
       "pages": [
         {
@@ -284,7 +284,7 @@ window.FORM_AUDIT = {
       "views": 526,
       "conversion": 24.71,
       "lastSubmitted": "2026-12-04",
-      "daysAgoLabel": "13d ago",
+      "daysAgoLabel": "14d ago",
       "pages": [
         {
           "url": "https://www.roller.software/party-parent-report",
@@ -301,11 +301,11 @@ window.FORM_AUDIT = {
       "hubspotUrl": "https://app.hubspot.com/forms/3375779/editor/f5404897-7beb-420e-a376-70e70a462c23/edit/form",
       "band": "fresh",
       "pageCount": 2,
-      "submissions": 102,
-      "views": 9062,
-      "conversion": 1.13,
-      "lastSubmitted": "2026-12-05",
-      "daysAgoLabel": "12d ago",
+      "submissions": 103,
+      "views": 9070,
+      "conversion": 1.14,
+      "lastSubmitted": "2026-12-17",
+      "daysAgoLabel": "1d ago",
       "pages": [
         {
           "url": "https://www.roller.software/2026-pulse-report",
@@ -331,7 +331,7 @@ window.FORM_AUDIT = {
       "views": 17195,
       "conversion": 0.38,
       "lastSubmitted": "2026-11-28",
-      "daysAgoLabel": "19d ago",
+      "daysAgoLabel": "20d ago",
       "pages": [
         {
           "url": "https://www.roller.software/mystery-shopper-report/",
@@ -352,7 +352,7 @@ window.FORM_AUDIT = {
       "views": 7394,
       "conversion": 0.8,
       "lastSubmitted": "2025-09-16",
-      "daysAgoLabel": "457d ago",
+      "daysAgoLabel": "458d ago",
       "pages": [
         {
           "url": "https://www.roller.software/membership-ebook",
@@ -373,7 +373,7 @@ window.FORM_AUDIT = {
       "views": 164,
       "conversion": 32.32,
       "lastSubmitted": "2026-11-26",
-      "daysAgoLabel": "21d ago",
+      "daysAgoLabel": "22d ago",
       "pages": [
         {
           "url": "https://www.roller.software/venue-launch-checklist",
@@ -394,7 +394,7 @@ window.FORM_AUDIT = {
       "views": 322,
       "conversion": 15.22,
       "lastSubmitted": "2026-12-12",
-      "daysAgoLabel": "5d ago",
+      "daysAgoLabel": "6d ago",
       "pages": [
         {
           "url": "https://www.roller.software/2025-roller-skating-trends-report",
@@ -415,7 +415,7 @@ window.FORM_AUDIT = {
       "views": 179,
       "conversion": 24.02,
       "lastSubmitted": "2026-09-10",
-      "daysAgoLabel": "98d ago",
+      "daysAgoLabel": "99d ago",
       "pages": [
         {
           "url": "https://www.roller.software/analytics-ebook",
@@ -436,7 +436,7 @@ window.FORM_AUDIT = {
       "views": 159,
       "conversion": 25.79,
       "lastSubmitted": "2026-12-11",
-      "daysAgoLabel": "6d ago",
+      "daysAgoLabel": "7d ago",
       "pages": [
         {
           "url": "https://www.roller.software/from-airport-bowl-to-mega-city-webinar",
@@ -454,10 +454,10 @@ window.FORM_AUDIT = {
       "band": "warm",
       "pageCount": 2,
       "submissions": 39,
-      "views": 8902,
+      "views": 8906,
       "conversion": 0.44,
       "lastSubmitted": "2026-10-31",
-      "daysAgoLabel": "47d ago",
+      "daysAgoLabel": "48d ago",
       "pages": [
         {
           "url": "https://www.roller.software/solutions/grow-your-business",
@@ -483,7 +483,7 @@ window.FORM_AUDIT = {
       "views": 470,
       "conversion": 5.96,
       "lastSubmitted": "2024-04-10",
-      "daysAgoLabel": "981d ago",
+      "daysAgoLabel": "982d ago",
       "pages": [
         {
           "url": "https://www.roller.software/gx-show-ebook",
@@ -501,10 +501,10 @@ window.FORM_AUDIT = {
       "band": "warm",
       "pageCount": 2,
       "submissions": 17,
-      "views": 1628,
+      "views": 1629,
       "conversion": 1.04,
       "lastSubmitted": "2026-07-01",
-      "daysAgoLabel": "169d ago",
+      "daysAgoLabel": "170d ago",
       "pages": [
         {
           "url": "https://www.roller.software/industries/family-entertainment-centers",
@@ -530,7 +530,7 @@ window.FORM_AUDIT = {
       "views": 97,
       "conversion": 14.43,
       "lastSubmitted": "2022-09-08",
-      "daysAgoLabel": "1561d ago",
+      "daysAgoLabel": "1562d ago",
       "pages": [
         {
           "url": "https://www.roller.software/guest-experience-playbook",
@@ -551,7 +551,7 @@ window.FORM_AUDIT = {
       "views": 46,
       "conversion": 21.74,
       "lastSubmitted": "2025-10-27",
-      "daysAgoLabel": "416d ago",
+      "daysAgoLabel": "417d ago",
       "pages": [
         {
           "url": "https://www.roller.software/opening-your-first-attraction-playbook",
@@ -569,10 +569,10 @@ window.FORM_AUDIT = {
       "band": "fresh",
       "pageCount": 1,
       "submissions": 10,
-      "views": 1393,
+      "views": 1397,
       "conversion": 0.72,
       "lastSubmitted": "2026-11-28",
-      "daysAgoLabel": "19d ago",
+      "daysAgoLabel": "20d ago",
       "pages": [
         {
           "url": "https://www.roller.software/fr/commencer",
@@ -593,7 +593,7 @@ window.FORM_AUDIT = {
       "views": 34,
       "conversion": 11.76,
       "lastSubmitted": "2025-03-21",
-      "daysAgoLabel": "636d ago",
+      "daysAgoLabel": "637d ago",
       "pages": [
         {
           "url": "https://www.roller.software/expanding-your-business-playbook",
@@ -614,7 +614,7 @@ window.FORM_AUDIT = {
       "views": 24,
       "conversion": 8.33,
       "lastSubmitted": "2026-11-05",
-      "daysAgoLabel": "42d ago",
+      "daysAgoLabel": "43d ago",
       "pages": [
         {
           "url": "https://www.roller.software/2025-water-park-trends-report",
@@ -632,10 +632,10 @@ window.FORM_AUDIT = {
       "band": "warm",
       "pageCount": 1,
       "submissions": 2,
-      "views": 59,
-      "conversion": 3.39,
+      "views": 60,
+      "conversion": 3.33,
       "lastSubmitted": "2026-07-10",
-      "daysAgoLabel": "160d ago",
+      "daysAgoLabel": "161d ago",
       "pages": [
         {
           "url": "https://www.roller.software/2026-bowling-trends",
@@ -656,7 +656,7 @@ window.FORM_AUDIT = {
       "views": 31,
       "conversion": 3.23,
       "lastSubmitted": "2025-03-31",
-      "daysAgoLabel": "626d ago",
+      "daysAgoLabel": "627d ago",
       "pages": [
         {
           "url": "https://www.roller.software/school-vacation-optimization-guide",
@@ -668,6 +668,6 @@ window.FORM_AUDIT = {
       "pill": "bad"
     }
   ],
-  "hubspotAsOf": "17 December 2026",
+  "hubspotAsOf": "18 December 2026",
   "idleNote": "Pages are still published. “2022 - Guest Experience Playbook” last submitted on 2022-09-08."
 };

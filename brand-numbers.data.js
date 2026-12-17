@@ -1,5 +1,5 @@
 window.BRAND_NUMBERS = {
- "scrapeDate": "17 December 2026",
+ "scrapeDate": "18 December 2026",
  "pagesAudited": 160,
  "pagesLiveChecked": 160,
  "pagesWithNumbers": 117,
@@ -3704,7 +3704,7 @@ window.BRAND_NUMBERS = {
    "moduleId": null,
    "updateWhere": "Each post in the HubSpot blog editor",
    "updateEffort": "each",
-   "updateNote": "754 blog posts were checked. 5 state a brand figure, and they match 3,500+ or $5B. Amounts that are not the venue count or the transactions figure were left out.",
+   "updateNote": "755 blog posts were checked. 5 state a brand figure, and they match 3,500+ or $5B. Amounts that are not the venue count or the transactions figure were left out.",
    "rebuild": "Blog copy stays in HubSpot until the site moves. Each post is its own edit.",
    "figma": [],
    "pageCount": 5,
