@@ -47,6 +47,9 @@
   .hero-top{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-end;justify-content:space-between}
   .status-chip{display:inline-flex;align-items:center;gap:10px;background:rgba(245,166,35,.16);border:1px solid rgba(245,166,35,.5);color:#FFF2DE;border-radius:999px;padding:9px 16px 9px 12px;font-weight:700;font-size:14px}
   .status-chip .dot{width:10px;height:10px;border-radius:50%;background:var(--warn-line);box-shadow:0 0 0 4px rgba(245,166,35,.25)}
+  .jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+  .jump a{display:inline-flex;align-items:center;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:#fff;border-radius:999px;padding:8px 14px;font-size:13.5px;font-weight:700;text-decoration:none}
+  .jump a:hover{background:rgba(255,255,255,.14);text-decoration:none}
 
   section{padding:48px 0}
   .sec-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:6px}
@@ -57,6 +60,11 @@
   .note{background:#fff;border:1px solid var(--hair);border-left:4px solid var(--warn-line);border-radius:14px;padding:16px 18px;box-shadow:var(--shadow);margin-top:22px}
   .note b{display:block;font-size:14.5px;margin-bottom:6px}
   .note p{color:var(--muted);font-size:14px}
+  .note ul{margin-top:10px;display:grid;grid-template-columns:repeat(2,1fr);gap:8px 18px}
+  .note li{list-style:none;position:relative;padding-left:14px;color:var(--muted);font-size:13.5px}
+  .note li::before{content:"";position:absolute;left:0;top:7px;width:5px;height:5px;border-radius:50%;background:var(--blue-50)}
+  .note li b{display:inline;font-size:inherit;margin:0;color:var(--ink)}
+  .note .after{margin-top:10px}
 
   .grid{display:grid;gap:16px;min-width:0}
   .g2{grid-template-columns:repeat(2,1fr)}
@@ -73,7 +81,8 @@
   .kicker{font-size:11.5px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;color:var(--blue-50);margin-bottom:6px}
 
   .scenarios{display:flex;flex-direction:column;gap:16px;margin-top:22px}
-  .scenario{background:#fff;border:1px solid var(--hair);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);min-width:0}
+  .scenario{background:#fff;border:1px solid var(--hair);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);min-width:0;scroll-margin-top:84px}
+  #holiday,#owner,#when,#steps,#after{scroll-margin-top:84px}
   .scenario .c-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
   .scenario h3{font-size:18px;font-weight:800;letter-spacing:-.3px}
   .scenario .desc{color:var(--muted);font-size:14px;margin-top:8px}
@@ -135,7 +144,7 @@
 
   @media (max-width:1100px){.section-nav{display:none}}
   @media (max-width:900px){
-    .g2,.g3,.sev,.owner,.split,.contacts{grid-template-columns:1fr}
+    .g2,.g3,.sev,.owner,.split,.contacts,.note ul{grid-template-columns:1fr}
     .view-tabs a{padding:7px 10px;font-size:12px}
   }
   @media (max-width:720px){
@@ -174,7 +183,7 @@
       <a href="/form-health">Form Health</a>
     </nav>
     <nav class="section-nav" aria-label="On this page">
-      <a href="#holiday">Holiday</a>
+      <a href="#holiday">What is broken?</a>
       <a href="#owner">Contacts</a>
       <a href="#when">When to escalate</a>
       <a href="#steps">Steps</a>
@@ -189,55 +198,26 @@
       <div>
         <span class="eyebrow">Incident response · roller.software</span>
         <h1>Escalation plan</h1>
-        <p class="sub">What to do when the marketing site is unhealthy: how it is detected, who owns it, and how it is closed. Holiday cover includes a full site outage, lead forms, the site phone number, and individual pages that are down.</p>
+        <p class="sub">If the site, a form, a page, or the phone number is broken, start with the matching scenario. Every path starts with a post in #mar-general.</p>
+        <nav class="jump" aria-label="Jump to a scenario">
+          <a href="#site-down">Site down</a>
+          <a href="#forms-down">Lead forms</a>
+          <a href="#phone-down">Phone number</a>
+          <a href="#pages-down">Pages down</a>
+        </nav>
       </div>
-      <span class="status-chip"><span class="dot"></span> Holiday paths are live</span>
+      <span class="status-chip"><span class="dot"></span> Start with the matching scenario</span>
     </div>
   </div>
 </div>
 
-<section id="scope">
-  <div class="wrap">
-    <div class="sec-head"><span class="sec-kicker">Coverage</span></div>
-    <h2>When this plan applies</h2>
-    <p class="sec-desc">Working days cover the full incident path. Holidays, weekends, and other non-working days still have a contact path for the holiday scenarios below.</p>
-    <div class="note">
-      <b>Public holidays and ROLLER holidays still have cover.</b>
-      <p>On a public holiday, a ROLLER holiday, a weekend, or any other non-working day, follow the holiday paths: a full site outage goes to SRE, a lead form or down page goes to Azadeh, a phone display issue goes to Azadeh, and a telephony issue goes to Shruthi. Start every holiday path with a post in #mar-general. Routine SEO, brand, and content work waits until the next working day.</p>
-    </div>
-    <div class="grid g2" style="margin-top:16px">
-      <div class="card">
-        <div class="kicker">Any day · holiday scenarios</div>
-        <h3>Escalate on holidays too</h3>
-        <ul>
-          <li>The full website is down, unresponsive, or showing system-wide errors</li>
-          <li>A lead form is not loading, not submitting, failing validation, or failing to send data</li>
-          <li>The phone number on the site is missing, wrong, badly formatted, or not connecting</li>
-          <li>One or more pages are inaccessible or showing errors, including a paid landing page</li>
-          <li>Leads are not reaching the CRM, or the Site Health dashboard shows Attention on a revenue-critical path</li>
-        </ul>
-      </div>
-      <div class="card">
-        <div class="kicker">Working days</div>
-        <h3>Full response, plus routine work</h3>
-        <ul>
-          <li>P2 path or tracking issues, handled the same working day</li>
-          <li>P3 brand, SEO, accessibility, or speed issues on the normal cadence</li>
-          <li>Weekly SEO, brand-number, or content tidy-up</li>
-          <li>On a holiday or weekend, routine P2 and P3 wait unless they match a holiday scenario above</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
 <section id="holiday" style="background:#fff;border-top:1px solid var(--hair)">
   <div class="wrap">
-    <div class="sec-head"><span class="sec-kicker">Holiday Escalation Plan 2025</span></div>
-    <h2>Holiday scenarios</h2>
-    <p class="sec-desc">These are the holiday paths. Follow the steps for the matching scenario. Every path starts with a post in #mar-general.</p>
+    <div class="sec-head"><span class="sec-kicker">Start here</span></div>
+    <h2>What is broken?</h2>
+    <p class="sec-desc">Pick the matching scenario, post in #mar-general, and contact the person named on that path. These paths apply on working days, holidays, and weekends.</p>
     <div class="scenarios">
-      <article class="scenario">
+      <article class="scenario" id="site-down">
         <div class="c-top">
           <h3>1. Entire website is down</h3>
           <span class="pill bad"><span class="dot"></span>Critical · immediate</span>
@@ -257,7 +237,7 @@
         </ul>
       </article>
 
-      <article class="scenario">
+      <article class="scenario" id="forms-down">
         <div class="c-top">
           <h3>2. Lead form(s) are down</h3>
           <span class="pill warn"><span class="dot"></span>High</span>
@@ -276,7 +256,7 @@
         </ul>
       </article>
 
-      <article class="scenario">
+      <article class="scenario" id="phone-down">
         <div class="c-top">
           <h3>3. Phone number on the site isn't working</h3>
           <span class="pill warn"><span class="dot"></span>High – Medium</span>
@@ -323,7 +303,7 @@
         </div>
       </article>
 
-      <article class="scenario">
+      <article class="scenario" id="pages-down">
         <div class="c-top">
           <h3>4. Certain webpage(s) are down</h3>
           <span class="pill info"><span class="dot"></span>Medium</span>
@@ -434,7 +414,7 @@
       </div>
       <div class="card">
         <div class="c-top"><h4>P3 · Quality</h4><span class="pill info"><span class="dot"></span>Next check</span></div>
-        <p>Brand figures, SEO, accessibility flags, or speed issues that do not stop leads. Log them and handle on the normal cadence unless they spread.</p>
+        <p>Brand figures, SEO, accessibility flags, or speed issues that do not stop leads. Log them and handle on the normal cadence unless they spread. On a holiday or weekend, this routine work waits until the next working day.</p>
       </div>
     </div>
   </div>
