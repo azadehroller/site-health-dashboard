@@ -94,7 +94,7 @@
   table.roster td b{color:var(--ink);font-weight:800}
   table.roster a[href^="tel:"]{white-space:nowrap;font-weight:700}
   table.roster tr:last-child td{border-bottom:0}
-  .contacts{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
+  .contacts{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:22px}
   .contact-card .role{color:var(--muted);font-size:13.5px;margin-top:6px}
   .contact-card .phone{display:inline-block;margin-top:12px;font-weight:800}
 
@@ -203,7 +203,7 @@
     <p class="sec-desc">Working days cover the full incident path. Holidays, weekends, and other non-working days still have a contact path for the holiday scenarios below.</p>
     <div class="note">
       <b>Public holidays and ROLLER holidays still have cover.</b>
-      <p>On a public holiday, a ROLLER holiday, a weekend, or any other non-working day, follow the holiday paths: a full site outage goes to SRE, a lead form or down page goes to Azadeh, a phone display issue goes to Azadeh, and a telephony issue goes to Vivek. Start every holiday path with a post in #mar-general. Routine SEO, brand, and content work waits until the next working day.</p>
+      <p>On a public holiday, a ROLLER holiday, a weekend, or any other non-working day, follow the holiday paths: a full site outage goes to SRE, a lead form or down page goes to Azadeh, a phone display issue goes to Azadeh, and a telephony issue goes to Shruthi. Start every holiday path with a post in #mar-general. Routine SEO, brand, and content work waits until the next working day.</p>
     </div>
     <div class="grid g2" style="margin-top:16px">
       <div class="card">
@@ -310,9 +310,8 @@
             </ul>
             <h4>Escalation path</h4>
             <ul>
-              <li>Post in #mar-general and tag Vivek</li>
-              <li>Escalate to Vivek directly on <a href="tel:+19782276251">+1 978 227 6251</a></li>
-              <li>Backup: escalate to Shruti directly on <a href="tel:+919619435545">+91 96194 35545</a></li>
+              <li>Post in #mar-general and tag Shruthi</li>
+              <li>Escalate to Shruthi directly on <a href="tel:+919619435545">+91 96194 35545</a></li>
             </ul>
             <h4>Provide these details</h4>
             <ul>
@@ -374,7 +373,7 @@
           <li>Post in #mar-general first on every holiday path</li>
           <li>Full website down: tag the SRE on call and use the <a href="https://docs.google.com/spreadsheets/d/13Iu5xWOv4RxXqZxxqw7I3TGTdd8CxjEUlccJpiNCLfk/edit?gid=1933648155#gid=1933648155" target="_blank" rel="noopener">SRE holiday schedule</a></li>
           <li>Lead form, down page, or phone display issue: tag Azadeh and call <a href="tel:+61431407886">0431 407 886</a>, including on a public holiday or ROLLER holiday</li>
-          <li>Phone not connecting or routing incorrectly: tag Vivek and call <a href="tel:+19782276251">+1 978 227 6251</a>. Backup is Shruti on <a href="tel:+919619435545">+91 96194 35545</a></li>
+          <li>Phone not connecting or routing incorrectly: tag Shruthi and call <a href="tel:+919619435545">+91 96194 35545</a></li>
           <li>Email <a href="mailto:azadeh.faramarzi@rollerdigital.com">azadeh.faramarzi@rollerdigital.com</a> as soon as a website-health issue is confirmed</li>
           <li>If there is no answer, follow up by phone until there is a reply</li>
         </ul>
@@ -390,14 +389,8 @@
       </div>
       <div class="card contact-card">
         <div class="kicker">Telephony</div>
-        <h3>Vivek</h3>
+        <h3>Shruthi</h3>
         <p class="role">Calls not connecting, or the site number routing incorrectly.</p>
-        <a class="phone" href="tel:+19782276251">+1 978 227 6251</a>
-      </div>
-      <div class="card contact-card">
-        <div class="kicker">Telephony backup</div>
-        <h3>Shruti</h3>
-        <p class="role">Backup if Vivek does not answer a telephony incident.</p>
         <a class="phone" href="tel:+919619435545">+91 96194 35545</a>
       </div>
     </div>
@@ -489,7 +482,7 @@
         <div class="n">2</div>
         <div>
           <h3>Post in Slack and contact the owner</h3>
-          <p>Post in #mar-general and tag the owner for that scenario. For a full site outage, tag the SRE on call and use the holiday schedule. For a lead form, down page, or phone display issue, tag Azadeh and call <a href="tel:+61431407886">0431 407 886</a>, including on a public holiday or ROLLER holiday. For a telephony issue, tag Vivek and call <a href="tel:+19782276251">+1 978 227 6251</a>, with Shruti on <a href="tel:+919619435545">+91 96194 35545</a> as backup. Email <a href="mailto:azadeh.faramarzi@rollerdigital.com">azadeh.faramarzi@rollerdigital.com</a> with the URL, the severity, what you saw, and when it started. Include the details listed for that holiday scenario. Follow up until there is a reply.</p>
+          <p>Post in #mar-general and tag the owner for that scenario. For a full site outage, tag the SRE on call and use the holiday schedule. For a lead form, down page, or phone display issue, tag Azadeh and call <a href="tel:+61431407886">0431 407 886</a>, including on a public holiday or ROLLER holiday. For a telephony issue, tag Shruthi and call <a href="tel:+919619435545">+91 96194 35545</a>. Email <a href="mailto:azadeh.faramarzi@rollerdigital.com">azadeh.faramarzi@rollerdigital.com</a> with the URL, the severity, what you saw, and when it started. Include the details listed for that holiday scenario. Follow up until there is a reply.</p>
         </div>
       </div>
       <div class="step">
@@ -503,7 +496,7 @@
         <div class="n">4</div>
         <div>
           <h3>Find the cause and fix it</h3>
-          <p>The scenario owner coordinates the fix: SRE for a full site outage, Azadeh for forms, pages, and phone display, Vivek for telephony. Use Checkly, Sentry, HubSpot, and the live page to see whether the fault is the site, the form, tracking, the phone path, or the CRM handoff.</p>
+          <p>The scenario owner coordinates the fix: SRE for a full site outage, Azadeh for forms, pages, and phone display, Shruthi for telephony. Use Checkly, Sentry, HubSpot, and the live page to see whether the fault is the site, the form, tracking, the phone path, or the CRM handoff.</p>
         </div>
       </div>
       <div class="step">
@@ -553,7 +546,7 @@
   <div class="wrap">
     <div class="sources">
       <b>Escalation plan</b> · roller.software &nbsp;|&nbsp; Holiday cover includes the 2025 holiday scenarios.<br>
-      This plan covers detection, contact, fix, and confirmation for website incidents. On a public holiday, a ROLLER holiday, or any other non-working day, post in #mar-general and follow the matching holiday path. Website Health owner: Azadeh Faramarzi · <a href="tel:+61431407886">0431 407 886</a> · <a href="mailto:azadeh.faramarzi@rollerdigital.com">azadeh.faramarzi@rollerdigital.com</a>. Full site outage: SRE holiday schedule. Telephony: Vivek · <a href="tel:+19782276251">+1 978 227 6251</a>, backup Shruti · <a href="tel:+919619435545">+91 96194 35545</a>.
+      This plan covers detection, contact, fix, and confirmation for website incidents. On a public holiday, a ROLLER holiday, or any other non-working day, post in #mar-general and follow the matching holiday path. Website Health owner: Azadeh Faramarzi · <a href="tel:+61431407886">0431 407 886</a> · <a href="mailto:azadeh.faramarzi@rollerdigital.com">azadeh.faramarzi@rollerdigital.com</a>. Full site outage: SRE holiday schedule. Telephony: Shruthi · <a href="tel:+919619435545">+91 96194 35545</a>.
     </div>
     <div><a href="/">Site Health dashboard</a></div>
   </div>
