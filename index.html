@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>roller.software — Website Health &amp; Performance</title>
 <style>
@@ -160,10 +161,14 @@
 
   .road{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
   .road-item{display:flex;gap:14px;background:#fff;border:1px solid var(--hair);border-radius:14px;padding:16px 18px}
+  a.road-item{text-decoration:none;color:inherit;transition:border-color .15s,box-shadow .15s}
+  a.road-item:hover{border-color:var(--blue-80);box-shadow:var(--shadow)}
   .road-item .r-state{font-size:10.5px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;padding:4px 9px;border-radius:6px;height:fit-content;white-space:nowrap;flex:0 0 auto}
   .r-state.prog{background:var(--warn-soft);color:var(--warn)} .r-state.explore{background:var(--blue-95);color:var(--blue-40)}
+  .r-state.live{background:var(--good-soft);color:var(--good)}
   .road-item h5{font-size:14.5px;font-weight:800;letter-spacing:-.2px}
   .road-item p{font-size:13px;color:var(--muted);margin-top:5px}
+  .road-item .r-link{display:inline-block;margin-top:8px;font-size:12.5px;font-weight:800;color:var(--blue-50)}
 
   footer{background:var(--blue-10);color:rgba(255,255,255,.6);padding:32px 0;margin-top:8px;font-size:12.5px}
   footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
@@ -199,7 +204,7 @@
     .pillars,.g3,.stack-grid,.road{grid-template-columns:1fr}
   }
   @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
-  @media print{.topbar,.btn-print{display:none}body{background:#fff}.hero,footer{background:#fff;color:var(--ink)}.hero .sub,.hero .eyebrow,.pillar p,.pillar .p-state{color:var(--muted)}.pillar{border-color:var(--hair)}.card,.perf-shell,.stack-card,.road-item{box-shadow:none;break-inside:avoid}section{padding:22px 0}}
+  @media print{.topbar,.btn-print{display:none}body{background:#fff}.hero,footer{background:#fff;color:var(--ink)}.hero .sub,.hero .eyebrow,.pillar p,.pillar .p-state{color:var(--muted)}.pillar{border-color:var(--hair)}.card,.perf-shell,.stack-card,.road-item{box-shadow:none;break-inside:avoid}footer a{color:var(--blue-50)}section{padding:22px 0}}
 </style>
 </head>
 <body>
@@ -215,6 +220,7 @@
     <nav class="section-nav" aria-label="On this page">
       <a href="#daily">Daily</a><a href="#weekly">Weekly</a><a href="#performance">Performance</a>
       <a href="#enhancements">Enhancements</a><a href="#audit">Audits</a><a href="#stack">Monitoring</a>
+      <a href="#next">Escalation</a>
     </nav>
     <!-- <button class="btn-print" onclick="window.print()">Print / PDF</button> -->
   </div>
@@ -491,11 +497,11 @@
 <section id="next">
   <div class="wrap">
     <div class="sec-head"><span class="sec-kicker">What's next</span></div>
-    <h2>Exploring</h2>
-    <p class="sec-desc">The plan grows toward fully proactive assurance — catching problems before they reach the data.</p>
+    <h2>Response &amp; exploring</h2>
+    <p class="sec-desc">The working-day escalation plan is documented. Media work is still being explored.</p>
     <div class="road" style="margin-top:22px">
       <div class="road-item reveal"><span class="r-state explore">Exploring</span><div><h5>Media performance elevation</h5><p>WebP conversion and image right-sizing to lift LCP on the highest-traffic pages.</p></div></div>
-      <div class="road-item reveal"><span class="r-state explore">Exploring</span><div><h5>Incident response plan</h5><p>A documented process for a site outage: how it's detected, who's alerted, and what's needed to resolve — including holiday escalation.</p></div></div>
+      <a class="road-item reveal" href="/escalation"><span class="r-state live">Live</span><div><h5>Incident response plan</h5><p>Working-day process for a site incident: how it is detected, who owns it, and how it is closed. Public holidays and ROLLER holidays are outside this plan.</p><span class="r-link">Open the escalation plan →</span></div></a>
     </div>
   </div>
 </section>
@@ -504,7 +510,7 @@
   <div class="wrap">
     <div class="sources">
       <b>Website Health &amp; Performance</b> · roller.software &nbsp;|&nbsp; Prepared by Web / Marketing.<br>
-      Every live figure is read on load from the ROLLER Site Health feed (Checkly + Sentry + Ahrefs) as JSON. Ahrefs Site Audit covers accessibility-adjacent flags and technical SEO on roller.software. Form Health is a site crawl of every form placed on roller.software, joined to HubSpot. Brand &amp; Business Signal is a site scrape audit of headline figures against the business source of truth. The two “awaiting feed” cards (media &amp; migration trackers) will populate once those sources are connected. If the feed can't be reached, the dashboard shows an error and does not display cached numbers.
+      Every live figure is read on load from the ROLLER Site Health feed (Checkly + Sentry + Ahrefs) as JSON. Ahrefs Site Audit covers accessibility-adjacent flags and technical SEO on roller.software. Form Health is a site crawl of every form placed on roller.software, joined to HubSpot. Brand &amp; Business Signal is a site scrape audit of headline figures against the business source of truth. The two “awaiting feed” cards (media &amp; migration trackers) will populate once those sources are connected. If the feed can't be reached, the dashboard shows an error and does not display cached numbers. Working-day incident response is on the <a href="/escalation" style="color:#fff">escalation plan</a>. Public holidays and ROLLER holidays are outside that plan.
     </div>
     <div><b>Cadence:</b> Daily · Weekly · Quarterly</div>
   </div>

@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Escalation plan · ROLLER Website Ops</title>
+<style>
+  :root{
+    --blue-10:#011840; --blue-20:#032663; --blue-30:#033180; --blue-40:#074DC5;
+    --blue-50:#0960F6; --blue-60:#3A80F8; --blue-70:#6BA0FA; --blue-80:#9DBFFB;
+    --blue-90:#CEDFFD; --blue-95:#EBF2FE; --blue-99:#F5F8FF; --white:#FFFFFF;
+    --good:#0B7A43; --good-soft:#E7F8EF; --good-line:#18F273;
+    --warn:#9A5A00; --warn-soft:#FFF2DE; --warn-line:#F5A623;
+    --bad:#C11414;  --bad-soft:#FCEBEB;  --bad-line:#FF290C;
+    --ink:var(--blue-10); --muted:rgba(1,24,64,.62); --faint:rgba(1,24,64,.42);
+    --hair:#D7E3FB; --shadow:0 1px 2px rgba(1,24,64,.06), 0 8px 24px rgba(1,24,64,.06);
+    --radius:18px; --font:"Proxima Nova","Helvetica Neue",Arial,system-ui,-apple-system,"Segoe UI",sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;overflow-x:clip}
+  body{font-family:var(--font);color:var(--ink);background:var(--blue-99);line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:clip;max-width:100%}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 24px;min-width:0}
+  a{color:var(--blue-50);text-decoration:none}
+  a:hover{text-decoration:underline}
+  :focus-visible{outline:3px solid var(--blue-50);outline-offset:2px;border-radius:4px}
+
+  .topbar{position:sticky;top:0;z-index:50;background:rgba(245,248,255,.86);backdrop-filter:saturate(140%) blur(10px);border-bottom:1px solid var(--hair)}
+  .topbar .wrap{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;min-height:60px;height:auto;padding-top:10px;padding-bottom:10px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.5px;font-size:19px;text-decoration:none;color:inherit;flex:0 1 auto;min-width:0}
+  .brand:hover{text-decoration:none}
+  .brand .mark{width:26px;height:26px;border-radius:7px;background:var(--blue-50);display:grid;place-items:center;color:#fff;font-weight:900;font-size:15px;flex:0 0 auto}
+  .brand small{font-weight:600;color:var(--muted);font-size:12px;letter-spacing:0}
+  .view-tabs{display:flex;align-items:center;gap:4px;margin-left:4px;padding:3px;background:var(--blue-95);border-radius:11px;border:1px solid var(--blue-90);flex:0 0 auto;width:max-content}
+  .view-tabs a{text-decoration:none;color:var(--muted);font-weight:700;font-size:13px;padding:7px 14px;border-radius:8px;transition:background .15s,color .15s,box-shadow .15s;white-space:nowrap}
+  .view-tabs a:hover{color:var(--blue-30);text-decoration:none}
+  .view-tabs a.active{background:#fff;color:var(--blue-30);box-shadow:0 1px 2px rgba(1,24,64,.08)}
+  .section-nav{margin-left:auto;display:flex;gap:6px;flex:0 1 auto;min-width:0}
+  .section-nav a{text-decoration:none;color:var(--muted);font-weight:600;font-size:13.5px;padding:7px 12px;border-radius:9px}
+  .section-nav a:hover{background:var(--blue-95);color:var(--blue-30);text-decoration:none}
+
+  .hero{background:var(--blue-10);color:#fff;padding:44px 0 40px}
+  .hero .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:var(--blue-80);margin-bottom:14px}
+  .hero h1{font-size:clamp(28px,4vw,42px);line-height:1.08;letter-spacing:-1.4px;font-weight:800;max-width:18ch}
+  .hero .sub{color:rgba(255,255,255,.72);font-size:16px;margin-top:14px;max-width:64ch}
+  .hero-top{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-end;justify-content:space-between}
+  .status-chip{display:inline-flex;align-items:center;gap:10px;background:rgba(245,166,35,.16);border:1px solid rgba(245,166,35,.5);color:#FFF2DE;border-radius:999px;padding:9px 16px 9px 12px;font-weight:700;font-size:14px}
+  .status-chip .dot{width:10px;height:10px;border-radius:50%;background:var(--warn-line);box-shadow:0 0 0 4px rgba(245,166,35,.25)}
+
+  section{padding:48px 0}
+  .sec-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+  .sec-kicker{font-size:12px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:var(--blue-50)}
+  h2{font-size:26px;letter-spacing:-.8px;font-weight:800}
+  .sec-desc{color:var(--muted);font-size:15px;max-width:70ch;margin-top:10px}
+
+  .note{background:#fff;border:1px solid var(--hair);border-left:4px solid var(--warn-line);border-radius:14px;padding:16px 18px;box-shadow:var(--shadow);margin-top:22px}
+  .note b{display:block;font-size:14.5px;margin-bottom:6px}
+  .note p{color:var(--muted);font-size:14px}
+
+  .grid{display:grid;gap:16px;min-width:0}
+  .g2{grid-template-columns:repeat(2,1fr)}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .card{background:#fff;border:1px solid var(--hair);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);min-width:0}
+  .card h3,.card h4{font-size:16px;font-weight:800;letter-spacing:-.2px}
+  .card p,.card li{color:var(--muted);font-size:13.5px}
+  .card a{font-weight:700}
+  .card p{margin-top:8px}
+  .card ul{margin-top:12px;display:flex;flex-direction:column;gap:8px}
+  .card li{list-style:none;display:flex;gap:8px;align-items:flex-start}
+  .card li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--blue-50);margin-top:7px;flex:0 0 auto}
+  .kicker{font-size:11.5px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;color:var(--blue-50);margin-bottom:6px}
+
+  .owner{display:grid;grid-template-columns:1.2fr .8fr;gap:16px;margin-top:22px}
+  .owner-card{background:var(--blue-10);color:#fff;border-radius:var(--radius);padding:24px;box-shadow:var(--shadow)}
+  .owner-card .kicker{color:var(--blue-80)}
+  .owner-card h3{font-size:24px;letter-spacing:-.6px}
+  .owner-card .role{color:rgba(255,255,255,.7);margin-top:6px;font-size:14px}
+  .contact-list{margin-top:18px;display:flex;flex-direction:column;gap:10px}
+  .contact-list a,.contact-list span{display:flex;flex-direction:column;gap:2px;color:#fff;text-decoration:none;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:12px 14px}
+  .contact-list a:hover{background:rgba(255,255,255,.1);text-decoration:none}
+  .contact-list small{color:var(--blue-80);font-size:11px;font-weight:800;letter-spacing:.5px;text-transform:uppercase}
+  .contact-list b{font-size:15px;font-weight:800}
+
+  .sev{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
+  .pill{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;font-weight:800;padding:5px 10px;border-radius:999px;white-space:nowrap}
+  .pill .dot{width:7px;height:7px;border-radius:50%}
+  .pill.bad{background:var(--bad-soft);color:var(--bad)} .pill.bad .dot{background:var(--bad-line)}
+  .pill.warn{background:var(--warn-soft);color:var(--warn)} .pill.warn .dot{background:var(--warn-line)}
+  .pill.info{background:var(--blue-95);color:var(--blue-40)} .pill.info .dot{background:var(--blue-50)}
+  .sev .card .c-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+
+  .steps{margin-top:22px;display:flex;flex-direction:column;gap:12px}
+  .step{display:grid;grid-template-columns:48px 1fr;gap:14px;background:#fff;border:1px solid var(--hair);border-radius:14px;padding:16px 18px;box-shadow:var(--shadow)}
+  .step .n{width:48px;height:48px;border-radius:12px;background:var(--blue-95);color:var(--blue-30);display:grid;place-items:center;font-weight:900;font-size:18px}
+  .step h3{font-size:16px;font-weight:800}
+  .step p{color:var(--muted);font-size:13.5px;margin-top:6px}
+
+  .tools{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+  .tool{font-size:11px;font-weight:800;letter-spacing:.3px;color:var(--blue-30);background:var(--blue-95);padding:4px 9px;border-radius:7px;text-decoration:none}
+  a.tool:hover{text-decoration:none;background:var(--blue-90)}
+
+  footer{background:var(--blue-10);color:rgba(255,255,255,.6);padding:32px 0;margin-top:8px;font-size:12.5px}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
+  footer b{color:#fff}
+  footer a{color:#fff}
+  footer .sources{max-width:74ch;line-height:1.7}
+
+  @media (max-width:1100px){.section-nav{display:none}}
+  @media (max-width:900px){
+    .g2,.g3,.sev,.owner{grid-template-columns:1fr}
+    .view-tabs a{padding:7px 10px;font-size:12px}
+  }
+  @media (max-width:720px){
+    .wrap{padding:0 16px}
+    .brand small{display:none}
+    .view-tabs{flex:1 1 100%;width:100%;margin-left:0}
+    .view-tabs a{flex:1;text-align:center;padding:8px 10px}
+    .hero{padding:28px 0 32px}
+    .hero h1{font-size:clamp(24px,7vw,36px);max-width:none}
+    h2{font-size:22px}
+    section{padding:36px 0}
+    .step{grid-template-columns:40px 1fr}
+    .step .n{width:40px;height:40px;font-size:16px}
+  }
+  @media print{
+    .topbar{display:none}
+    body{background:#fff}
+    .hero,footer{background:#fff;color:var(--ink)}
+    .hero .sub,.hero .eyebrow{color:var(--muted)}
+    .card,.note,.step,.owner-card{box-shadow:none;break-inside:avoid}
+    .owner-card{border:1px solid var(--hair);color:var(--ink)}
+    .owner-card .role,.contact-list small{color:var(--muted)}
+    .contact-list a,.contact-list span{color:var(--ink);background:var(--blue-99);border-color:var(--hair)}
+    section{padding:22px 0}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="/"><span class="mark">R</span><span>ROLLER <small>· Website Ops</small></span></a>
+    <nav class="view-tabs" aria-label="Dashboard views">
+      <a href="/">Site Health</a>
+      <a href="/brand-signal">Brand Signal</a>
+      <a href="/form-health">Form Health</a>
+    </nav>
+    <nav class="section-nav" aria-label="On this page">
+      <a href="#owner">Owner</a>
+      <a href="#when">When to escalate</a>
+      <a href="#steps">Steps</a>
+      <a href="#after">After</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div class="hero-top">
+      <div>
+        <span class="eyebrow">Incident response · roller.software</span>
+        <h1>Escalation plan</h1>
+        <p class="sub">What to do when the marketing site is unhealthy on a working day: how it is detected, who owns it, and how it is closed. Use this with the Site Health dashboard.</p>
+      </div>
+      <span class="status-chip"><span class="dot"></span> Working days only</span>
+    </div>
+  </div>
+</div>
+
+<section id="scope">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-kicker">Coverage</span></div>
+    <h2>When this plan applies</h2>
+    <p class="sec-desc">This is the working-day path for a site incident. It covers detection, contact, fix, and confirmation.</p>
+    <div class="note">
+      <b>Public holidays and ROLLER holidays are outside this plan.</b>
+      <p>On those days this escalation path does not run. Do not use the working-day steps or contacts below as holiday cover. Holiday handling is a separate arrangement and is not documented here.</p>
+    </div>
+    <div class="grid g2" style="margin-top:16px">
+      <div class="card">
+        <div class="kicker">In scope</div>
+        <h3>Working days</h3>
+        <ul>
+          <li>roller.software is down, or a revenue path is broken</li>
+          <li>A lead form does not submit, or the lead does not reach the CRM</li>
+          <li>A paid landing page fails, or conversion tracking does not fire</li>
+          <li>The Site Health dashboard shows Attention on a monitored path</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="kicker">Out of scope</div>
+        <h3>Holidays and routine work</h3>
+        <ul>
+          <li>Public holidays</li>
+          <li>ROLLER company holidays</li>
+          <li>Weekly SEO, brand-number, or content tidy-up that can wait until the next working day</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="owner" style="background:#fff;border-top:1px solid var(--hair)">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-kicker">Who owns it</span></div>
+    <h2>Responsible person</h2>
+    <p class="sec-desc">One person owns the incident until it is confirmed fixed. Anyone who spots the issue starts here.</p>
+    <div class="owner">
+      <div class="owner-card">
+        <div class="kicker">Website Health owner</div>
+        <h3>Azadeh Faramarzi</h3>
+        <p class="role">Responsible for triage, coordination, and confirming the site is healthy again.</p>
+        <div class="contact-list">
+          <a href="tel:+61431407886">
+            <small>Phone</small>
+            <b>0431 407 886</b>
+          </a>
+          <a href="mailto:azadeh.faramarzi@rollerdigital.com">
+            <small>Email</small>
+            <b>azadeh.faramarzi@rollerdigital.com</b>
+          </a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="kicker">How to reach the owner</div>
+        <h3>On a working day</h3>
+        <ul>
+          <li>Call <a href="tel:+61431407886">0431 407 886</a> if the site, a form, or a paid page is down</li>
+          <li>Email <a href="mailto:azadeh.faramarzi@rollerdigital.com">azadeh.faramarzi@rollerdigital.com</a> as soon as the issue is confirmed</li>
+          <li>Include the page URL, what failed, when it started, and a screenshot or dashboard link</li>
+          <li>If there is no answer, follow up by phone and email until there is a reply</li>
+          <li>Stay with the incident until Azadeh confirms it is closed</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="when">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-kicker">Severity</span></div>
+    <h2>When to escalate</h2>
+    <p class="sec-desc">Match the issue to a level, then start the steps below. If two levels fit, use the higher one.</p>
+    <div class="sev">
+      <div class="card">
+        <div class="c-top"><h4>P1 · Revenue stop</h4><span class="pill bad"><span class="dot"></span>Immediate</span></div>
+        <p>The site is down, a lead form cannot submit, a paid landing page is broken, or leads are not reaching the CRM. Escalate as soon as it is confirmed.</p>
+      </div>
+      <div class="card">
+        <div class="c-top"><h4>P2 · Path or tracking</h4><span class="pill warn"><span class="dot"></span>Same day</span></div>
+        <p>A key journey is impaired, or conversion tags are not firing (Google Tag Manager, Analytics, Ads, and the other paid pixels). Escalate the same working day.</p>
+      </div>
+      <div class="card">
+        <div class="c-top"><h4>P3 · Quality</h4><span class="pill info"><span class="dot"></span>Next check</span></div>
+        <p>Brand figures, SEO, accessibility flags, or speed issues that do not stop leads. Log them and handle on the normal cadence unless they spread.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="detect" style="background:#fff;border-top:1px solid var(--hair)">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-kicker">Detection</span></div>
+    <h2>How an incident is spotted</h2>
+    <p class="sec-desc">Start from the dashboard, then confirm on the live site. One failed check is enough to open the plan.</p>
+    <div class="grid g3" style="margin-top:22px">
+      <div class="card">
+        <h3>Site Health dashboard</h3>
+        <p>Open Site Health and check the overall chip, Lead Pipeline, Paid Campaign, and Revenue-Critical Journeys. Attention on any of those is a reason to escalate.</p>
+        <div class="tools"><a class="tool" href="/">Open Site Health →</a></div>
+      </div>
+      <div class="card">
+        <h3>Forms and journeys</h3>
+        <p>Use Form Health to see which forms sit on the site, then confirm the live page still submits and the thank-you or next step appears.</p>
+        <div class="tools"><a class="tool" href="/form-health">Open Form Health →</a></div>
+      </div>
+      <div class="card">
+        <h3>Monitoring tools</h3>
+        <p>Checkly watches scheduled checks. Sentry watches real visitors. Ahrefs is for crawl and SEO issues, which are usually P3 unless pages are unreachable.</p>
+        <div class="tools"><span class="tool">Checkly</span><span class="tool">Sentry</span><span class="tool">Ahrefs</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="steps">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-kicker">Response</span></div>
+    <h2>What we do</h2>
+    <p class="sec-desc">Follow these steps in order on a working day. Keep a short note of times, URLs, and who was told.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="n">1</div>
+        <div>
+          <h3>Confirm it is real</h3>
+          <p>Open the affected page in a fresh browser. Reproduce the failure: page load, form submit, button, or missing tag. Check the Site Health dashboard for the same signal.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="n">2</div>
+        <div>
+          <h3>Contact the owner</h3>
+          <p>Call Azadeh Faramarzi on <a href="tel:+61431407886">0431 407 886</a> for a P1. Email <a href="mailto:azadeh.faramarzi@rollerdigital.com">azadeh.faramarzi@rollerdigital.com</a> with the URL, the severity, what you saw, and when it started. Follow up until there is a reply.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="n">3</div>
+        <div>
+          <h3>Protect revenue while it is open</h3>
+          <p>If a paid page or lead form is broken, pause or redirect spend if that control is available, and tell the campaign owner. Do not leave ads running at a dead page.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="n">4</div>
+        <div>
+          <h3>Find the cause and fix it</h3>
+          <p>Azadeh coordinates the fix with the page, form, or platform owner. Use Checkly, Sentry, HubSpot, and the live page to see whether the fault is the site, the form, tracking, or the CRM handoff.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="n">5</div>
+        <div>
+          <h3>Verify on the live site</h3>
+          <p>Repeat the failed path. Confirm the form submits, the lead arrives, tracking fires, and the dashboard returns to Healthy on that path. A green check in one tool is not enough on its own.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="n">6</div>
+        <div>
+          <h3>Close and record</h3>
+          <p>Azadeh confirms the incident is closed. Note what broke, the cause, the fix, and the time it was verified. If the same fault can recur, add a check or a follow-up on the next working day.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="after" style="background:#fff;border-top:1px solid var(--hair)">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-kicker">Close-out</span></div>
+    <h2>After the incident</h2>
+    <p class="sec-desc">The plan is finished only when the live path works and the owner has confirmed it.</p>
+    <div class="grid g2" style="margin-top:22px">
+      <div class="card">
+        <h3>Done when</h3>
+        <ul>
+          <li>The affected page or form works on the live site</li>
+          <li>Leads reach the CRM again, if that path was involved</li>
+          <li>Site Health no longer shows Attention for that path</li>
+          <li>Azadeh has confirmed the close</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Keep this page handy</h3>
+        <p>The Site Health dashboard points here from Incident response. If the dashboard feed itself is down, still check the live site and contact the owner — missing numbers are not proof the site is healthy.</p>
+        <div class="tools"><a class="tool" href="/#next">Back to Site Health →</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="sources">
+      <b>Escalation plan</b> · roller.software &nbsp;|&nbsp; Working days only.<br>
+      This plan covers detection, contact, fix, and confirmation for website incidents. Public holidays and ROLLER holidays are outside this plan. Owner: Azadeh Faramarzi · <a href="tel:+61431407886">0431 407 886</a> · <a href="mailto:azadeh.faramarzi@rollerdigital.com">azadeh.faramarzi@rollerdigital.com</a>.
+    </div>
+    <div><a href="/">Site Health dashboard</a></div>
+  </div>
+</footer>
+
+</body>
+</html>
