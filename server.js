@@ -30,8 +30,15 @@ function proxyFeed(res) {
       };
       res.writeHead(proxyRes.statusCode || 502, headers);
       proxyRes.pipe(res);
+      proxyRes.on("error", () => {
+        res.destroy();
+      });
     })
     .on("error", (err) => {
+      if (res.headersSent) {
+        res.destroy();
+        return;
+      }
       res.writeHead(502, { "Content-Type": "application/json; charset=utf-8" });
       res.end(JSON.stringify({ error: err.message }));
     });
@@ -80,7 +87,10 @@ function serveStatic(req, res) {
       res.writeHead(404).end("Not found");
       return;
     }
-    res.writeHead(200, { "Content-Type": MIME[path.extname(filePath)] || "text/plain" });
+    res.writeHead(200, {
+      "Content-Type": MIME[path.extname(filePath)] || "text/plain",
+      "X-Robots-Tag": "noindex, nofollow, noarchive, nosnippet, noimageindex",
+    });
     res.end(data);
   });
 }
