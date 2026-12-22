@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Escalation plan · ROLLER Website Ops</title>
+<title>Holiday escalation plan · ROLLER Website Ops</title>
 <style>
   :root{
     --blue-10:#011840; --blue-20:#032663; --blue-30:#033180; --blue-40:#074DC5;
@@ -41,12 +41,8 @@
   .section-nav a:hover{background:var(--blue-95);color:var(--blue-30);text-decoration:none}
 
   .hero{background:var(--blue-10);color:#fff;padding:44px 0 40px}
-  .hero .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:var(--blue-80);margin-bottom:14px}
-  .hero h1{font-size:clamp(28px,4vw,42px);line-height:1.08;letter-spacing:-1.4px;font-weight:800;max-width:18ch}
-  .hero .sub{color:rgba(255,255,255,.72);font-size:16px;margin-top:14px;max-width:64ch}
+  .hero h1{font-size:clamp(28px,4vw,42px);line-height:1.08;letter-spacing:-1.4px;font-weight:800}
   .hero-top{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-end;justify-content:space-between}
-  .status-chip{display:inline-flex;align-items:center;gap:10px;background:rgba(245,166,35,.16);border:1px solid rgba(245,166,35,.5);color:#FFF2DE;border-radius:999px;padding:9px 16px 9px 12px;font-weight:700;font-size:14px}
-  .status-chip .dot{width:10px;height:10px;border-radius:50%;background:var(--warn-line);box-shadow:0 0 0 4px rgba(245,166,35,.25)}
   .jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
   .jump a{display:inline-flex;align-items:center;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:#fff;border-radius:999px;padding:8px 14px;font-size:13.5px;font-weight:700;text-decoration:none}
   .jump a:hover{background:rgba(255,255,255,.14);text-decoration:none}
@@ -82,7 +78,7 @@
 
   .scenarios{display:flex;flex-direction:column;gap:16px;margin-top:22px}
   .scenario{background:#fff;border:1px solid var(--hair);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);min-width:0;scroll-margin-top:84px}
-  #holiday,#owner,#when,#steps,#after{scroll-margin-top:84px}
+  #holiday,#owner,#when,#steps,#after,#azadeh,#shruthi,#sre{scroll-margin-top:84px}
   .scenario .c-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
   .scenario h3{font-size:18px;font-weight:800;letter-spacing:-.3px}
   .scenario .desc{color:var(--muted);font-size:14px;margin-top:8px}
@@ -103,6 +99,7 @@
   table.roster td b{color:var(--ink);font-weight:800}
   table.roster a[href^="tel:"]{white-space:nowrap;font-weight:700}
   table.roster tr:last-child td{border-bottom:0}
+  a.who{font-weight:800}
   .contacts{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:22px}
   .contact-card .role{color:var(--muted);font-size:13.5px;margin-top:6px}
   .contact-card .phone{display:inline-block;margin-top:12px;font-weight:800}
@@ -163,7 +160,6 @@
     .topbar{display:none}
     body{background:#fff}
     .hero,footer{background:#fff;color:var(--ink)}
-    .hero .sub,.hero .eyebrow{color:var(--muted)}
     .card,.note,.step,.owner-card,.scenario,.roster-wrap{box-shadow:none;break-inside:avoid}
     .owner-card{border:1px solid var(--hair);color:var(--ink)}
     .owner-card .role,.contact-list small{color:var(--muted)}
@@ -196,17 +192,14 @@
   <div class="wrap">
     <div class="hero-top">
       <div>
-        <span class="eyebrow">Incident response · roller.software</span>
-        <h1>Escalation plan</h1>
-        <p class="sub">If the site, a form, a page, or the phone number is broken, start with the matching scenario. Every path starts with a post in #mar-general.</p>
+        <h1>Holiday escalation plan</h1>
         <nav class="jump" aria-label="Jump to a scenario">
-          <a href="#site-down">Site down</a>
-          <a href="#forms-down">Lead forms</a>
-          <a href="#phone-down">Phone number</a>
-          <a href="#pages-down">Pages down</a>
+          <a href="#site-down">Entire site is down</a>
+          <a href="#forms-down">Lead forms are down</a>
+          <a href="#phone-down">Phone number on the site isn't working</a>
+          <a href="#pages-down">Certain web pages are down</a>
         </nav>
       </div>
-      <span class="status-chip"><span class="dot"></span> Start with the matching scenario</span>
     </div>
   </div>
 </div>
@@ -219,14 +212,14 @@
     <div class="scenarios">
       <article class="scenario" id="site-down">
         <div class="c-top">
-          <h3>1. Entire website is down</h3>
+          <h3>1. Entire site is down</h3>
           <span class="pill bad"><span class="dot"></span>Critical · immediate</span>
         </div>
         <p class="desc">The full website is unavailable, unresponsive, or showing system-wide errors. A full site outage affects all users and business operations.</p>
         <h4>Escalation path</h4>
         <ul>
-          <li>Post in #mar-general and tag the SRE on call</li>
-          <li>Escalate to the SRE team as per the holiday schedule</li>
+          <li>Post in #mar-general and tag the <a class="who" href="#sre">SRE</a> on call</li>
+          <li>Escalate to the <a class="who" href="#sre">SRE</a> team as per the holiday schedule</li>
           <li>Primary contact: <a href="https://docs.google.com/spreadsheets/d/13Iu5xWOv4RxXqZxxqw7I3TGTdd8CxjEUlccJpiNCLfk/edit?gid=1933648155#gid=1933648155" target="_blank" rel="noopener">SRE holiday schedule</a></li>
         </ul>
         <h4>Provide these details</h4>
@@ -239,14 +232,14 @@
 
       <article class="scenario" id="forms-down">
         <div class="c-top">
-          <h3>2. Lead form(s) are down</h3>
+          <h3>2. Lead forms are down</h3>
           <span class="pill warn"><span class="dot"></span>High</span>
         </div>
         <p class="desc">A lead form is not loading, not submitting, or failing to send data. This affects lead generation and can significantly affect conversions. A lead that does not reach the CRM is handled on this same path.</p>
         <h4>Escalation path</h4>
         <ul>
-          <li>Post in #mar-general and tag Azadeh</li>
-          <li>Escalate to Azadeh directly on <a href="tel:+61431407886">+61 431 407 886</a></li>
+          <li>Post in #mar-general and tag <a class="who" href="#azadeh">Azadeh</a></li>
+          <li>Escalate to <a class="who" href="#azadeh">Azadeh</a> directly on <a href="tel:+61431407886">+61 431 407 886</a></li>
         </ul>
         <h4>Provide these details</h4>
         <ul>
@@ -272,8 +265,8 @@
             </ul>
             <h4>Escalation path</h4>
             <ul>
-              <li>Post in #mar-general and tag Azadeh</li>
-              <li>Escalate to Azadeh directly on <a href="tel:+61431407886">+61 431 407 886</a></li>
+              <li>Post in #mar-general and tag <a class="who" href="#azadeh">Azadeh</a></li>
+              <li>Escalate to <a class="who" href="#azadeh">Azadeh</a> directly on <a href="tel:+61431407886">+61 431 407 886</a></li>
             </ul>
             <h4>Provide these details</h4>
             <ul>
@@ -290,8 +283,8 @@
             </ul>
             <h4>Escalation path</h4>
             <ul>
-              <li>Post in #mar-general and tag Shruthi</li>
-              <li>Escalate to Shruthi directly on <a href="tel:+919619435545">+91 96194 35545</a></li>
+              <li>Post in #mar-general and tag <a class="who" href="#shruthi">Shruthi</a></li>
+              <li>Escalate to <a class="who" href="#shruthi">Shruthi</a> directly on <a href="tel:+919619435545">+91 96194 35545</a></li>
             </ul>
             <h4>Provide these details</h4>
             <ul>
@@ -305,14 +298,14 @@
 
       <article class="scenario" id="pages-down">
         <div class="c-top">
-          <h3>4. Certain webpage(s) are down</h3>
+          <h3>4. Certain web pages are down</h3>
           <span class="pill info"><span class="dot"></span>Medium</span>
         </div>
         <p class="desc">One or more specific pages are inaccessible or displaying errors, but the full site is not down. User journeys are affected while the rest of the site remains functional. A broken paid landing page uses this path and is treated as urgent.</p>
         <h4>Escalation path</h4>
         <ul>
-          <li>Post in #mar-general and tag Azadeh</li>
-          <li>Escalate to Azadeh directly on <a href="tel:+61431407886">+61 431 407 886</a></li>
+          <li>Post in #mar-general and tag <a class="who" href="#azadeh">Azadeh</a></li>
+          <li>Escalate to <a class="who" href="#azadeh">Azadeh</a> directly on <a href="tel:+61431407886">+61 431 407 886</a></li>
         </ul>
         <h4>Provide these details</h4>
         <ul>
@@ -329,9 +322,9 @@
   <div class="wrap">
     <div class="sec-head"><span class="sec-kicker">Who to contact</span></div>
     <h2>Holiday and working-day contacts</h2>
-    <p class="sec-desc">Match the scenario to the owner below. Azadeh remains the Website Health owner for forms, pages, phone display, and working-day incidents. A full site outage follows the SRE holiday schedule.</p>
+    <p class="sec-desc">Match the scenario to the owner below. <a class="who" href="#azadeh">Azadeh</a> remains the Website Health owner for forms, pages, phone display, and working-day incidents. A full site outage follows the <a class="who" href="#sre">SRE</a> holiday schedule.</p>
     <div class="owner">
-      <div class="owner-card">
+      <div class="owner-card" id="azadeh">
         <div class="kicker">Website Health owner</div>
         <h3>Azadeh Faramarzi</h3>
         <p class="role">Lead forms, down pages, phone display issues, triage, and confirming the site is healthy again.</p>
@@ -351,9 +344,9 @@
         <h3>Working days and holidays</h3>
         <ul>
           <li>Post in #mar-general first on every holiday path</li>
-          <li>Full website down: tag the SRE on call and use the <a href="https://docs.google.com/spreadsheets/d/13Iu5xWOv4RxXqZxxqw7I3TGTdd8CxjEUlccJpiNCLfk/edit?gid=1933648155#gid=1933648155" target="_blank" rel="noopener">SRE holiday schedule</a></li>
-          <li>Lead form, down page, or phone display issue: tag Azadeh and call <a href="tel:+61431407886">0431 407 886</a>, including on a public holiday or ROLLER holiday</li>
-          <li>Phone not connecting or routing incorrectly: tag Shruthi and call <a href="tel:+919619435545">+91 96194 35545</a></li>
+          <li>Full website down: tag the <a class="who" href="#sre">SRE</a> on call and use the <a href="https://docs.google.com/spreadsheets/d/13Iu5xWOv4RxXqZxxqw7I3TGTdd8CxjEUlccJpiNCLfk/edit?gid=1933648155#gid=1933648155" target="_blank" rel="noopener">SRE holiday schedule</a></li>
+          <li>Lead form, down page, or phone display issue: tag <a class="who" href="#azadeh">Azadeh</a> and call <a href="tel:+61431407886">0431 407 886</a>, including on a public holiday or ROLLER holiday</li>
+          <li>Phone not connecting or routing incorrectly: tag <a class="who" href="#shruthi">Shruthi</a> and call <a href="tel:+919619435545">+91 96194 35545</a></li>
           <li>Email <a href="mailto:azadeh.faramarzi@rollerdigital.com">azadeh.faramarzi@rollerdigital.com</a> as soon as a website-health issue is confirmed</li>
           <li>If there is no answer, follow up by phone until there is a reply</li>
         </ul>
@@ -363,11 +356,11 @@
     <div class="contacts">
       <div class="card contact-card">
         <div class="kicker">Full site outage</div>
-        <h3>SRE on call</h3>
+        <h3><a class="who" href="#sre">SRE</a> on call</h3>
         <p class="role">Primary contact is whoever is on the holiday schedule for that day.</p>
         <a class="phone" href="https://docs.google.com/spreadsheets/d/13Iu5xWOv4RxXqZxxqw7I3TGTdd8CxjEUlccJpiNCLfk/edit?gid=1933648155#gid=1933648155" target="_blank" rel="noopener">Open the SRE holiday schedule →</a>
       </div>
-      <div class="card contact-card">
+      <div class="card contact-card" id="shruthi">
         <div class="kicker">Telephony</div>
         <h3>Shruthi</h3>
         <p class="role">Calls not connecting, or the site number routing incorrectly.</p>
@@ -375,8 +368,8 @@
       </div>
     </div>
 
-    <div class="roster-wrap">
-      <table class="roster">
+    <div class="roster-wrap" id="sre">
+      <table class="roster" aria-label="SRE team on call">
         <thead>
           <tr>
             <th>SRE</th>
@@ -406,7 +399,7 @@
     <div class="sev">
       <div class="card">
         <div class="c-top"><h4>P1 · Revenue stop</h4><span class="pill bad"><span class="dot"></span>Immediate</span></div>
-        <p>The site is down, a lead form cannot load or submit, a paid landing page is broken, or leads are not reaching the CRM. Escalate as soon as it is confirmed, including on a public holiday, a ROLLER holiday, or a weekend. A full site outage goes to SRE. A lead form or paid page goes to Azadeh.</p>
+        <p>The site is down, a lead form cannot load or submit, a paid landing page is broken, or leads are not reaching the CRM. Escalate as soon as it is confirmed, including on a public holiday, a ROLLER holiday, or a weekend. A full site outage goes to <a class="who" href="#sre">SRE</a>. A lead form or paid page goes to <a class="who" href="#azadeh">Azadeh</a>.</p>
       </div>
       <div class="card">
         <div class="c-top"><h4>P2 · Path, phone, or tracking</h4><span class="pill warn"><span class="dot"></span>Same day</span></div>
@@ -462,7 +455,7 @@
         <div class="n">2</div>
         <div>
           <h3>Post in Slack and contact the owner</h3>
-          <p>Post in #mar-general and tag the owner for that scenario. For a full site outage, tag the SRE on call and use the holiday schedule. For a lead form, down page, or phone display issue, tag Azadeh and call <a href="tel:+61431407886">0431 407 886</a>, including on a public holiday or ROLLER holiday. For a telephony issue, tag Shruthi and call <a href="tel:+919619435545">+91 96194 35545</a>. Email <a href="mailto:azadeh.faramarzi@rollerdigital.com">azadeh.faramarzi@rollerdigital.com</a> with the URL, the severity, what you saw, and when it started. Include the details listed for that holiday scenario. Follow up until there is a reply.</p>
+          <p>Post in #mar-general and tag the owner for that scenario. For a full site outage, tag the <a class="who" href="#sre">SRE</a> on call and use the holiday schedule. For a lead form, down page, or phone display issue, tag <a class="who" href="#azadeh">Azadeh</a> and call <a href="tel:+61431407886">0431 407 886</a>, including on a public holiday or ROLLER holiday. For a telephony issue, tag <a class="who" href="#shruthi">Shruthi</a> and call <a href="tel:+919619435545">+91 96194 35545</a>. Email <a href="mailto:azadeh.faramarzi@rollerdigital.com">azadeh.faramarzi@rollerdigital.com</a> with the URL, the severity, what you saw, and when it started. Include the details listed for that holiday scenario. Follow up until there is a reply.</p>
         </div>
       </div>
       <div class="step">
@@ -476,7 +469,7 @@
         <div class="n">4</div>
         <div>
           <h3>Find the cause and fix it</h3>
-          <p>The scenario owner coordinates the fix: SRE for a full site outage, Azadeh for forms, pages, and phone display, Shruthi for telephony. Use Checkly, Sentry, HubSpot, and the live page to see whether the fault is the site, the form, tracking, the phone path, or the CRM handoff.</p>
+          <p>The scenario owner coordinates the fix: <a class="who" href="#sre">SRE</a> for a full site outage, <a class="who" href="#azadeh">Azadeh</a> for forms, pages, and phone display, <a class="who" href="#shruthi">Shruthi</a> for telephony. Use Checkly, Sentry, HubSpot, and the live page to see whether the fault is the site, the form, tracking, the phone path, or the CRM handoff.</p>
         </div>
       </div>
       <div class="step">
@@ -490,7 +483,7 @@
         <div class="n">6</div>
         <div>
           <h3>Close and record</h3>
-          <p>The scenario owner confirms the incident is closed. Azadeh confirms website-health incidents. Note what broke, the cause, the fix, and the time it was verified. If the same fault can recur, add a check or a follow-up on the next working day.</p>
+          <p>The scenario owner confirms the incident is closed. <a class="who" href="#azadeh">Azadeh</a> confirms website-health incidents. Note what broke, the cause, the fix, and the time it was verified. If the same fault can recur, add a check or a follow-up on the next working day.</p>
         </div>
       </div>
     </div>
@@ -526,7 +519,7 @@
   <div class="wrap">
     <div class="sources">
       <b>Escalation plan</b> · roller.software &nbsp;|&nbsp; Holiday cover includes the 2025 holiday scenarios.<br>
-      This plan covers detection, contact, fix, and confirmation for website incidents. On a public holiday, a ROLLER holiday, or any other non-working day, post in #mar-general and follow the matching holiday path. Website Health owner: Azadeh Faramarzi · <a href="tel:+61431407886">0431 407 886</a> · <a href="mailto:azadeh.faramarzi@rollerdigital.com">azadeh.faramarzi@rollerdigital.com</a>. Full site outage: SRE holiday schedule. Telephony: Shruthi · <a href="tel:+919619435545">+91 96194 35545</a>.
+      This plan covers detection, contact, fix, and confirmation for website incidents. On a public holiday, a ROLLER holiday, or any other non-working day, post in #mar-general and follow the matching holiday path. Website Health owner: <a class="who" href="#azadeh">Azadeh</a> · <a href="tel:+61431407886">0431 407 886</a> · <a href="mailto:azadeh.faramarzi@rollerdigital.com">azadeh.faramarzi@rollerdigital.com</a>. Full site outage: <a class="who" href="#sre">SRE</a> holiday schedule. Telephony: <a class="who" href="#shruthi">Shruthi</a> · <a href="tel:+919619435545">+91 96194 35545</a>.
     </div>
     <div><a href="/">Site Health dashboard</a></div>
   </div>
