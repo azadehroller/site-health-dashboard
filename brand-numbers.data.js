@@ -1,9 +1,9 @@
 window.BRAND_NUMBERS = {
- "scrapeDate": "22 December 2026",
+ "scrapeDate": "23 December 2026",
  "pagesAudited": 160,
  "pagesLiveChecked": 160,
- "pagesWithNumbers": 117,
- "instanceCount": 258,
+ "pagesWithNumbers": 112,
+ "instanceCount": 253,
  "statusMeta": {
   "ok": {
    "label": "On brand",
@@ -37,7 +37,7 @@ window.BRAND_NUMBERS = {
   "unverified"
  ],
  "statusCounts": {
-  "ok": 197,
+  "ok": 192,
   "context": 24,
   "unverified": 37,
   "review": 0,
@@ -57,8 +57,8 @@ window.BRAND_NUMBERS = {
    "owner": "Brand / Marketing",
    "controlled": "Logo-Set module default + per-page Heading-Composition copy, including /fr/commencer",
    "blurb": "The current figure is 3,500+. Marketing pages and blog posts that cite the venue count match.",
-   "instances": 150,
-   "onBrand": 150,
+   "instances": 145,
+   "onBrand": 145,
    "offBrand": 0,
    "retiredFound": []
   },
@@ -3704,95 +3704,19 @@ window.BRAND_NUMBERS = {
    "moduleId": null,
    "updateWhere": "Each post in the HubSpot blog editor",
    "updateEffort": "each",
-   "updateNote": "756 blog posts were checked. 5 state a brand figure, and they match 3,500+ or $5B. Amounts that are not the venue count or the transactions figure were left out.",
+   "updateNote": "756 blog posts were checked. 0 state a brand figure, and they match 3,500+ or $5B. Amounts that are not the venue count or the transactions figure were left out.",
    "rebuild": "Blog copy stays in HubSpot until the site moves. Each post is its own edit.",
    "figma": [],
-   "pageCount": 5,
+   "pageCount": 0,
    "statusCounts": {
-    "ok": 5,
+    "ok": 0,
     "context": 0,
     "unverified": 0,
     "review": 0,
     "drift": 0
    },
    "attention": 0,
-   "pages": [
-    {
-     "title": "5 Key Online Checkout Insights from the 2026 Benchmark Report",
-     "href": "https://www.roller.software/blog/5-key-online-checkout-insights-2026-benchmark-report",
-     "display": "roller.software/blog/5-key-online-checkout-insights-2026-benchmark-report",
-     "numbers": [
-      {
-       "kind": "venue",
-       "value": "thousands of data points across more than 3,500+ venues worldwide, is full of trends and takeaways that show",
-       "status": "ok",
-       "reason": "Matches 3,500+",
-       "action": ""
-      }
-     ],
-     "status": "ok"
-    },
-    {
-     "title": "Membership Insights from the 2026 Benchmark Report",
-     "href": "https://www.roller.software/blog/membership-insights-2026-benchmark-report",
-     "display": "roller.software/blog/membership-insights-2026-benchmark-report",
-     "numbers": [
-      {
-       "kind": "venue",
-       "value": "thousands of data points across more than 3,500+ venues worldwide, reveals clear trends around membership",
-       "status": "ok",
-       "reason": "Matches 3,500+",
-       "action": ""
-      }
-     ],
-     "status": "ok"
-    },
-    {
-     "title": "Party Insights from the 2026 Attractions Industry Benchmark Report",
-     "href": "https://www.roller.software/blog/party-insights-2026-benchmark-report",
-     "display": "roller.software/blog/party-insights-2026-benchmark-report",
-     "numbers": [
-      {
-       "kind": "venue",
-       "value": "thousands of data points across more than 3,500+ venues worldwide, reveals several clear trends around party",
-       "status": "ok",
-       "reason": "Matches 3,500+",
-       "action": ""
-      }
-     ],
-     "status": "ok"
-    },
-    {
-     "title": "Payment Insights from the 2026 Benchmark Report",
-     "href": "https://www.roller.software/blog/payment-insights-2026-benchmark-report",
-     "display": "roller.software/blog/payment-insights-2026-benchmark-report",
-     "numbers": [
-      {
-       "kind": "venue",
-       "value": "thousands of data points from more than 3,500+ venues worldwide. The report reveals major shifts in how",
-       "status": "ok",
-       "reason": "Matches 3,500+",
-       "action": ""
-      }
-     ],
-     "status": "ok"
-    },
-    {
-     "title": "ROLLER secures US$50M to accelerate innovation and customer growth",
-     "href": "https://www.roller.software/blog/2025-funding-round",
-     "display": "roller.software/blog/2025-funding-round",
-     "numbers": [
-      {
-       "kind": "venue",
-       "value": "experiences. Today, with over 3,500+ venues across 30 countries, that purpose feels more alive",
-       "status": "ok",
-       "reason": "Matches 3,500+",
-       "action": ""
-      }
-     ],
-     "status": "ok"
-    }
-   ]
+   "pages": []
   }
  ]
 };
