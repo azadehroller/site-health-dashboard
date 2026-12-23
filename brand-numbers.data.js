@@ -1,9 +1,9 @@
 window.BRAND_NUMBERS = {
  "scrapeDate": "23 December 2026",
- "pagesAudited": 160,
- "pagesLiveChecked": 160,
- "pagesWithNumbers": 112,
- "instanceCount": 253,
+ "pagesAudited": 162,
+ "pagesLiveChecked": 162,
+ "pagesWithNumbers": 124,
+ "instanceCount": 269,
  "statusMeta": {
   "ok": {
    "label": "On brand",
@@ -37,8 +37,8 @@ window.BRAND_NUMBERS = {
   "unverified"
  ],
  "statusCounts": {
-  "ok": 192,
-  "context": 24,
+  "ok": 196,
+  "context": 36,
   "unverified": 37,
   "review": 0,
   "drift": 0
@@ -47,18 +47,24 @@ window.BRAND_NUMBERS = {
   {
    "id": "venues",
    "label": "Venues worldwide",
-   "value": "3,500+",
-   "canonical": "Trusted by 3,500+ venues worldwide",
+   "value": "3,800+",
+   "canonical": "Trusted by 3,800+ venues worldwide",
    "retired": [
+    "3,500",
     "3,000",
     "2,600",
-    "2,300"
+    "2,500",
+    "2,300",
+    "2,200",
+    "2,000",
+    "1,400",
+    "1,000"
    ],
    "owner": "Brand / Marketing",
    "controlled": "Logo-Set module default + per-page Heading-Composition copy, including /fr/commencer",
-   "blurb": "The current figure is 3,500+. Marketing pages and blog posts that cite the venue count match.",
-   "instances": 145,
-   "onBrand": 145,
+   "blurb": "The current figure is 3,800+. Marketing pages and blog posts that cite the venue count match.",
+   "instances": 149,
+   "onBrand": 149,
    "offBrand": 0,
    "retiredFound": []
   },
@@ -89,7 +95,7 @@ window.BRAND_NUMBERS = {
    "moduleId": "195231364891",
    "updateWhere": "HubSpot Design Manager → module default heading",
    "updateEffort": "one",
-   "updateNote": "One edit in the logo-set-global default changes the heading on the English pages. All 90 logo headings that state a venue count match 3,500+, including the French heading on /fr/commencer. /iaapa-europe-2026 and /2026-wwa use the module for a partner heading and do not carry the venue count. /competitor/booknow-software redirects to the homepage.",
+   "updateNote": "One edit in the logo-set-global default changes the heading on the English pages. All 90 logo headings that state a venue count match 3,800+, including the French heading on /fr/commencer. /iaapa-europe-2026 and /2026-wwa use the module for a partner heading and do not carry the venue count. /competitor/booknow-software redirects to the homepage.",
    "rebuild": "Becomes one Customer logo carousel component; heading moves to a Sanity global.",
    "figma": [
     {
@@ -122,9 +128,9 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "Trusted by over 3,500+ venues worldwide",
+       "value": "Trusted by over 3,800+ venues worldwide",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
        "action": ""
       }
      ],
@@ -137,9 +143,9 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "Trusted by over 3,500+ venues worldwide",
+       "value": "Trusted by over 3,800+ venues worldwide",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
        "action": ""
       }
      ],
@@ -152,9 +158,9 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "Trusted by over 3,500+ venues worldwide",
+       "value": "Trusted by over 3,800+ venues worldwide",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
        "action": ""
       }
      ],
@@ -167,9 +173,9 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "Trusted by over 3,500+ venues worldwide",
+       "value": "Trusted by over 3,800+ venues worldwide",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
        "action": ""
       }
      ],
@@ -182,9 +188,9 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "Trusted by over 3,500+ venues worldwide",
+       "value": "Trusted by over 3,800+ venues worldwide",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
        "action": ""
       }
      ],
@@ -197,9 +203,9 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "Trusted by over 3,500+ venues worldwide",
+       "value": "Trusted by over 3,800+ venues worldwide",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
        "action": ""
       }
      ],
@@ -212,9 +218,9 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "Trusted by over 3,500+ venues worldwide",
+       "value": "Trusted by over 3,800+ venues worldwide",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
        "action": ""
       }
      ],
@@ -227,9 +233,9 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "Trusted by over 3,500+ venues worldwide",
+       "value": "Trusted by over 3,800+ venues worldwide",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
        "action": ""
       }
      ],
@@ -242,9 +248,9 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "Trusted by over 3,500+ venues worldwide",
+       "value": "Trusted by over 3,800+ venues worldwide",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
        "action": ""
       }
      ],
@@ -257,9 +263,9 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "Trusted by over 3,500+ venues worldwide",
+       "value": "Trusted by over 3,800+ venues worldwide",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
        "action": ""
       }
      ],
@@ -272,9 +278,9 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "Trusted by over 3,500+ venues worldwide",
+       "value": "Trusted by over 3,800+ venues worldwide",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
        "action": ""
       }
      ],
@@ -287,9 +293,9 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "Trusted by over 3,500+ venues worldwide",
+       "value": "Trusted by over 3,800+ venues worldwide",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
        "action": ""
       }
      ],
@@ -302,9 +308,9 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "Trusted by over 3,500+ venues worldwide",
+       "value": "Trusted by over 3,800+ venues worldwide",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
        "action": ""
       }
      ],
@@ -317,9 +323,9 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "Trusted by over 3,500+ venues worldwide",
+       "value": "Trusted by over 3,800+ venues worldwide",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
        "action": ""
       }
      ],
@@ -332,9 +338,9 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "Trusted by over 3,500+ venues worldwide",
+       "value": "Trusted by over 3,800+ venues worldwide",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
        "action": ""
       }
      ],
@@ -347,9 +353,9 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "Trusted by over 3,500+ venues worldwide",
+       "value": "Trusted by over 3,800+ venues worldwide",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
        "action": ""
       }
      ],
@@ -362,9 +368,9 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "Trusted by over 3,500+ venues worldwide",
+       "value": "Trusted by over 3,800+ venues worldwide",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
        "action": ""
       }
      ],
@@ -377,9 +383,9 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "Trusted by over 3,500+ venues worldwide",
+       "value": "Trusted by over 3,800+ venues worldwide",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
        "action": ""
       }
      ],
@@ -392,9 +398,9 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "Trusted by over 3,500+ venues worldwide",
+       "value": "Trusted by over 3,800+ venues worldwide",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
        "action": ""
       }
      ],
@@ -407,9 +413,9 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "Trusted by over 3,500+ venues worldwide",
+       "value": "Trusted by over 3,800+ venues worldwide",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
        "action": ""
       }
      ],
@@ -422,9 +428,9 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "Trusted by over 3,500+ venues worldwide",
+       "value": "Trusted by over 3,800+ venues worldwide",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
        "action": ""
       }
      ],
@@ -437,9 +443,9 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "Trusted by over 3,500+ venues worldwide",
+       "value": "Trusted by over 3,800+ venues worldwide",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
        "action": ""
       }
      ],
@@ -452,9 +458,9 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "Trusted by over 3,500+ venues worldwide",
+       "value": "Trusted by over 3,800+ venues worldwide",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
        "action": ""
       }
      ],
@@ -467,9 +473,9 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "Trusted by over 3,500+ venues worldwide",
+       "value": "Trusted by over 3,800+ venues worldwide",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
        "action": ""
       }
      ],
@@ -482,9 +488,9 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "Trusted by over 3,500+ venues worldwide",
+       "value": "Trusted by over 3,800+ venues worldwide",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
        "action": ""
       }
      ],
@@ -497,9 +503,9 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "Trusted by over 3,500+ venues worldwide",
+       "value": "Trusted by over 3,800+ venues worldwide",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
        "action": ""
       }
      ],
@@ -512,9 +518,9 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "Trusted by over 3,500+ venues worldwide",
+       "value": "Trusted by over 3,800+ venues worldwide",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
        "action": ""
       }
      ],
@@ -527,9 +533,9 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "Trusted by over 3,500+ venues worldwide",
+       "value": "Trusted by over 3,800+ venues worldwide",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
        "action": ""
       }
      ],
@@ -542,9 +548,9 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "Trusted by over 3,500+ venues worldwide",
+       "value": "Trusted by over 3,800+ venues worldwide",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
        "action": ""
       }
      ],
@@ -557,9 +563,9 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "Trusted by over 3,500+ venues worldwide",
+       "value": "Trusted by over 3,800+ venues worldwide",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
        "action": ""
       }
      ],
@@ -572,9 +578,9 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "Trusted by over 3,500+ venues worldwide",
+       "value": "Trusted by over 3,800+ venues worldwide",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
        "action": ""
       }
      ],
@@ -587,9 +593,9 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "Trusted by over 3,500+ venues worldwide",
+       "value": "Trusted by over 3,800+ venues worldwide",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
        "action": ""
       }
      ],
@@ -602,9 +608,9 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "Trusted by over 3,500+ venues worldwide",
+       "value": "Trusted by over 3,800+ venues worldwide",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
        "action": ""
       }
      ],
@@ -617,9 +623,9 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "Trusted by over 3,500+ venues worldwide",
+       "value": "Trusted by over 3,800+ venues worldwide",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
        "action": ""
       }
      ],
@@ -632,9 +638,9 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "Trusted by over 3,500+ venues worldwide",
+       "value": "Trusted by over 3,800+ venues worldwide",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
        "action": ""
       }
      ],
@@ -647,9 +653,9 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "Trusted by over 3,500+ venues worldwide",
+       "value": "Trusted by over 3,800+ venues worldwide",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
        "action": ""
       }
      ],
@@ -662,9 +668,9 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "Trusted by over 3,500+ venues worldwide",
+       "value": "Trusted by over 3,800+ venues worldwide",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
        "action": ""
       }
      ],
@@ -677,9 +683,9 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "Trusted by over 3,500+ venues worldwide",
+       "value": "Trusted by over 3,800+ venues worldwide",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
        "action": ""
       }
      ],
@@ -692,9 +698,9 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "Trusted by over 3,500+ venues worldwide",
+       "value": "Trusted by over 3,800+ venues worldwide",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
        "action": ""
       }
      ],
@@ -722,9 +728,9 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "Trusted by over 3,500+ venues worldwide",
+       "value": "Trusted by over 3,800+ venues worldwide",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
        "action": ""
       }
      ],
@@ -737,9 +743,9 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "Trusted by over 3,500+ venues worldwide",
+       "value": "Trusted by over 3,800+ venues worldwide",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
        "action": ""
       }
      ],
@@ -752,9 +758,9 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "Trusted by over 3,500+ venues worldwide",
+       "value": "Trusted by over 3,800+ venues worldwide",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
        "action": ""
       }
      ],
@@ -767,9 +773,9 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "Trusted by over 3,500+ venues worldwide",
+       "value": "Trusted by over 3,800+ venues worldwide",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
        "action": ""
       }
      ],
@@ -782,9 +788,9 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "Trusted by over 3,500+ venues worldwide",
+       "value": "Trusted by over 3,800+ venues worldwide",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
        "action": ""
       }
      ],
@@ -797,9 +803,9 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "Trusted by over 3,500+ venues worldwide",
+       "value": "Trusted by over 3,800+ venues worldwide",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
        "action": ""
       }
      ],
@@ -812,9 +818,9 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "Trusted by over 3,500+ venues worldwide",
+       "value": "Trusted by over 3,800+ venues worldwide",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
        "action": ""
       }
      ],
@@ -827,9 +833,9 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "Trusted by over 3,500+ venues worldwide",
+       "value": "Trusted by over 3,800+ venues worldwide",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
        "action": ""
       }
      ],
@@ -842,9 +848,9 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "Trusted by over 3,500+ venues worldwide",
+       "value": "Trusted by over 3,800+ venues worldwide",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
        "action": ""
       }
      ],
@@ -857,9 +863,9 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "Trusted by over 3,500+ venues worldwide",
+       "value": "Trusted by over 3,800+ venues worldwide",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
        "action": ""
       }
      ],
@@ -872,9 +878,9 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "Trusted by over 3,500+ venues worldwide",
+       "value": "Trusted by over 3,800+ venues worldwide",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
        "action": ""
       }
      ],
@@ -887,9 +893,9 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "Trusted by over 3,500+ venues worldwide",
+       "value": "Trusted by over 3,800+ venues worldwide",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
        "action": ""
       }
      ],
@@ -902,9 +908,9 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "Trusted by over 3,500+ venues worldwide",
+       "value": "Trusted by over 3,800+ venues worldwide",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
        "action": ""
       }
      ],
@@ -917,9 +923,9 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "Trusted by over 3,500+ venues worldwide",
+       "value": "Trusted by over 3,800+ venues worldwide",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
        "action": ""
       }
      ],
@@ -932,9 +938,9 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "Trusted by over 3,500+ venues worldwide",
+       "value": "Trusted by over 3,800+ venues worldwide",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
        "action": ""
       }
      ],
@@ -947,9 +953,9 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "Trusted by over 3,500+ venues worldwide",
+       "value": "Trusted by over 3,800+ venues worldwide",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
        "action": ""
       }
      ],
@@ -962,9 +968,9 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "Trusted by over 3,500+ venues worldwide",
+       "value": "Trusted by over 3,800+ venues worldwide",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
        "action": ""
       }
      ],
@@ -977,9 +983,9 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "Trusted by over 3,500+ venues worldwide",
+       "value": "Trusted by over 3,800+ venues worldwide",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
        "action": ""
       }
      ],
@@ -992,9 +998,9 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "Trusted by over 3,500+ venues worldwide",
+       "value": "Trusted by over 3,800+ venues worldwide",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
        "action": ""
       }
      ],
@@ -1007,9 +1013,9 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "Trusted by over 3,500+ venues worldwide",
+       "value": "Trusted by over 3,800+ venues worldwide",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
        "action": ""
       }
      ],
@@ -1022,9 +1028,9 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "Trusted by over 3,500+ venues worldwide",
+       "value": "Trusted by over 3,800+ venues worldwide",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
        "action": ""
       }
      ],
@@ -1037,9 +1043,9 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "Trusted by over 3,500+ venues worldwide",
+       "value": "Trusted by over 3,800+ venues worldwide",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
        "action": ""
       }
      ],
@@ -1052,9 +1058,9 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "Trusted by over 3,500+ venues worldwide",
+       "value": "Trusted by over 3,800+ venues worldwide",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
        "action": ""
       }
      ],
@@ -1067,9 +1073,9 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "Trusted by over 3,500+ venues worldwide",
+       "value": "Trusted by over 3,800+ venues worldwide",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
        "action": ""
       }
      ],
@@ -1082,9 +1088,9 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "Trusted by over 3,500+ venues worldwide",
+       "value": "Trusted by over 3,800+ venues worldwide",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
        "action": ""
       }
      ],
@@ -1097,9 +1103,9 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "Trusted by over 3,500+ venues worldwide",
+       "value": "Trusted by over 3,800+ venues worldwide",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
        "action": ""
       }
      ],
@@ -1112,9 +1118,9 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "Trusted by over 3,500+ venues worldwide",
+       "value": "Trusted by over 3,800+ venues worldwide",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
        "action": ""
       }
      ],
@@ -1127,9 +1133,9 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "Trusted by over 3,500+ venues worldwide",
+       "value": "Trusted by over 3,800+ venues worldwide",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
        "action": ""
       }
      ],
@@ -1142,9 +1148,9 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "Trusted by over 3,500+ venues worldwide",
+       "value": "Trusted by over 3,800+ venues worldwide",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
        "action": ""
       }
      ],
@@ -1157,9 +1163,9 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "Trusted by over 3,500+ venues worldwide",
+       "value": "Trusted by over 3,800+ venues worldwide",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
        "action": ""
       }
      ],
@@ -1172,9 +1178,9 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "Trusted by over 3,500+ venues worldwide",
+       "value": "Trusted by over 3,800+ venues worldwide",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
        "action": ""
       }
      ],
@@ -1187,9 +1193,9 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "Trusted by over 3,500+ venues worldwide",
+       "value": "Trusted by over 3,800+ venues worldwide",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
        "action": ""
       }
      ],
@@ -1202,9 +1208,9 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "Trusted by over 3,500+ venues worldwide",
+       "value": "Trusted by over 3,800+ venues worldwide",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
        "action": ""
       }
      ],
@@ -1217,9 +1223,9 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "Trusted by over 3,500+ venues worldwide",
+       "value": "Trusted by over 3,800+ venues worldwide",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
        "action": ""
       }
      ],
@@ -1232,9 +1238,9 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "Trusted by over 3,500+ venues worldwide",
+       "value": "Trusted by over 3,800+ venues worldwide",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
        "action": ""
       }
      ],
@@ -1247,9 +1253,9 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "Trusted by over 3,500+ venues worldwide",
+       "value": "Trusted by over 3,800+ venues worldwide",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
        "action": ""
       }
      ],
@@ -1262,9 +1268,9 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "Trusted by over 3,500+ venues worldwide",
+       "value": "Trusted by over 3,800+ venues worldwide",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
        "action": ""
       }
      ],
@@ -1277,9 +1283,9 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "Trusted by over 3,500+ venues worldwide",
+       "value": "Trusted by over 3,800+ venues worldwide",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
        "action": ""
       }
      ],
@@ -1292,9 +1298,9 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "Trusted by over 3,500+ venues worldwide",
+       "value": "Trusted by over 3,800+ venues worldwide",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
        "action": ""
       }
      ],
@@ -1307,9 +1313,9 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "Trusted by over 3,500+ venues worldwide",
+       "value": "Trusted by over 3,800+ venues worldwide",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
        "action": ""
       }
      ],
@@ -1322,9 +1328,9 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "Trusted by over 3,500+ venues worldwide",
+       "value": "Trusted by over 3,800+ venues worldwide",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
        "action": ""
       }
      ],
@@ -1337,9 +1343,9 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "Trusted by over 3,500+ venues worldwide",
+       "value": "Trusted by over 3,800+ venues worldwide",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
        "action": ""
       }
      ],
@@ -1352,9 +1358,9 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "Trusted by over 3,500+ venues worldwide",
+       "value": "Trusted by over 3,800+ venues worldwide",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
        "action": ""
       }
      ],
@@ -1367,9 +1373,9 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "Trusted by over 3,500+ venues worldwide",
+       "value": "Trusted by over 3,800+ venues worldwide",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
        "action": ""
       }
      ],
@@ -1382,9 +1388,9 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "Trusted by over 3,500+ venues worldwide",
+       "value": "Trusted by over 3,800+ venues worldwide",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
        "action": ""
       }
      ],
@@ -1397,9 +1403,9 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "Trusted by over 3,500+ venues worldwide",
+       "value": "Trusted by over 3,800+ venues worldwide",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
        "action": ""
       }
      ],
@@ -1412,9 +1418,9 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "Trusted by over 3,500+ venues worldwide",
+       "value": "Trusted by over 3,800+ venues worldwide",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
        "action": ""
       }
      ],
@@ -1427,9 +1433,9 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "Trusted by over 3,500+ venues worldwide",
+       "value": "Trusted by over 3,800+ venues worldwide",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
        "action": ""
       }
      ],
@@ -1442,9 +1448,9 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "Trusted by over 3,500+ venues worldwide",
+       "value": "Trusted by over 3,800+ venues worldwide",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
        "action": ""
       }
      ],
@@ -1457,9 +1463,9 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "Trusted by over 3,500+ venues worldwide",
+       "value": "Trusted by over 3,800+ venues worldwide",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
        "action": ""
       }
      ],
@@ -1475,7 +1481,7 @@ window.BRAND_NUMBERS = {
    "moduleId": "118787874184",
    "updateWhere": "HubSpot page editor, one page at a time",
    "updateEffort": "each",
-   "updateNote": "Every instance is hand-written page copy. There is no shared default — each of the 24 pages has to be opened and edited individually.",
+   "updateNote": "Each of these pages is edited individually. None of the tracked headings show a retired venue count.",
    "rebuild": "Becomes the Text block heading composition; numbers stay as page copy.",
    "figma": [
     {
@@ -1491,10 +1497,10 @@ window.BRAND_NUMBERS = {
      "alt": "Heading composition – mobile"
     }
    ],
-   "pageCount": 24,
+   "pageCount": 25,
    "statusCounts": {
-    "ok": 15,
-    "context": 13,
+    "ok": 18,
+    "context": 15,
     "unverified": 0,
     "review": 0,
     "drift": 0
@@ -1523,9 +1529,9 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "The platform powering 3,500+ thriving attractions",
+       "value": "The platform powering 3,800+ thriving attractions Trusted by over 3,800+ venues",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
        "action": ""
       }
      ],
@@ -1583,9 +1589,9 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "Helping a community of 3,500+ venues thrive",
+       "value": "step of the way Helping a community of 3,800+ venues thrive Ready to join the ROLLER community? Sign",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
        "action": ""
       }
      ],
@@ -1598,9 +1604,9 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "employees globally Customers: 3,500+ venues worldwide Markets served: The Am",
+       "value": "Team size: 300+ employees globally Customers: 3,800+ venues worldwide Markets served: The Americas, EMEA, APAC",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
        "action": ""
       },
       {
@@ -1635,9 +1641,9 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "Trusted by over 3,500 venues worldwide",
+       "value": "ROLLER in 30 seconds Trusted by over 3,800 venues worldwide Frequently asked questions about booking",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
        "action": ""
       }
      ],
@@ -1676,6 +1682,13 @@ window.BRAND_NUMBERS = {
        "status": "context",
        "reason": "Services figure",
        "action": "A professional-services milestone, tracked separately from the venue count."
+      },
+      {
+       "kind": "venue",
+       "value": "of experts has successfully launched over 1,000 venues! Let us guide you through your initial setup and and",
+       "status": "context",
+       "reason": "Accepted by the site owner, 23 December 2026",
+       "action": ""
       }
      ],
      "status": "context"
@@ -1687,9 +1700,9 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "Trusted by over 3,500+ venues worldwide",
+       "value": "works for your venue Trusted by over 3,800+ venues worldwide Maximize online bookings and provide a",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
        "action": ""
       }
      ],
@@ -1702,9 +1715,9 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "Trusted by 3,500+ attractions worldwide",
+       "value": "venue management software Trusted by over 3,800+ venues worldwide Trusted by 3,800+ attractions worldwide",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
        "action": ""
       }
      ],
@@ -1717,23 +1730,30 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "ROLLER : la plateforme qui accompagne plus de 3 500 sites de loisirs performants",
+       "value": "CHOISISSENT ROLLER Plébiscité par plus de 3 800 sites dans le monde Faites avancer tous vos sites sur la",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
        "action": ""
       },
       {
        "kind": "venue",
-       "value": "Plus de 3 500 sites nous font confiance dans le monde",
+       "value": "CHOISISSENT ROLLER Plébiscité par plus de 3 800 sites dans le monde Faites avancer tous vos sites sur la",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
        "action": ""
       },
       {
        "kind": "venue",
-       "value": "FAQ: ROLLER équipe aujourd’hui plus de 3 500 sites dans plus de 30 pays",
+       "value": "CHOISISSENT ROLLER Plébiscité par plus de 3 800 sites dans le monde Faites avancer tous vos sites sur la",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
+       "action": ""
+      },
+      {
+       "kind": "venue",
+       "value": "CHOISISSENT ROLLER Plébiscité par plus de 3 800 sites dans le monde Faites avancer tous vos sites sur la",
+       "status": "ok",
+       "reason": "Matches 3,800+",
        "action": ""
       }
      ],
@@ -1746,9 +1766,9 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "Trusted by over 3,500+ venues worldwide",
+       "value": "into repeat guests Trusted by over 3,800+ venues worldwide Frequently asked questions about booking",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
        "action": ""
       }
      ],
@@ -1776,9 +1796,9 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "We partner with over 3,500+ attractions venues",
+       "value": "Invest in your business Trusted by over 3,800+ venues worldwide NEED SOME HELP? Can I change my plan",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
        "action": ""
       }
      ],
@@ -1795,6 +1815,13 @@ window.BRAND_NUMBERS = {
        "status": "context",
        "reason": "Services figure",
        "action": "A professional-services milestone, tracked separately from the venue count."
+      },
+      {
+       "kind": "venue",
+       "value": "of experts has successfully launched over 1,000 venues! Let us guide you through your initial setup and",
+       "status": "context",
+       "reason": "Accepted by the site owner, 23 December 2026",
+       "action": ""
       }
      ],
      "status": "context"
@@ -1821,9 +1848,9 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "years ago, ROLLER now powers 3,500+ venues across 30+ countries — from sing",
+       "value": "Founded over 10 years ago, ROLLER now powers 3,800+ venues across 30+ countries — from single-location",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
        "action": ""
       }
      ],
@@ -1851,9 +1878,9 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "Grow with us Trusted by over 3,500+ venues worldwide ROLLER VS. VENUE SUMO:",
+       "value": "GUIDE ROLLER vs Venue Sumo Trusted by over 3,800+ venues worldwide Don't leave revenue behind 24/7 global",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
        "action": ""
       }
      ],
@@ -1881,13 +1908,36 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "Trusted by 3,500+ attractions worldwide",
+       "value": "management platform. Trusted by over 3,800+ venues worldwide Trusted by 3,800+ attractions worldwide",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
        "action": ""
       }
      ],
      "status": "ok"
+    },
+    {
+     "title": "Platform Pricing & Plans",
+     "href": "https://www.roller.software/pricing-legacy",
+     "display": "roller.software/pricing-legacy",
+     "numbers": [
+      {
+       "kind": "venue",
+       "value": "Invest in your business We partner with over 3,800 attractions venues to help them sell more, save time, and",
+       "status": "ok",
+       "reason": "Matches 3,800+",
+       "action": ""
+      },
+      {
+       "kind": "venue",
+       "value": "Invest in your business We partner with over 3,800 attractions venues to help them sell more, save time, and",
+       "status": "ok",
+       "reason": "Matches 3,800+",
+       "action": ""
+      }
+     ],
+     "status": "ok",
+     "added": true
     }
    ]
   },
@@ -2490,7 +2540,7 @@ window.BRAND_NUMBERS = {
    "moduleId": "138558821728",
    "updateWhere": "HubSpot module fields per page",
    "updateEffort": "mixed",
-   "updateNote": "41 pages share the company-stats block: 3,500+ customers and $5B transactions processed annually. /fr/commencer has its own tile, 3 500+ clients. The other Stats-Set modules are edited per page and currently carry operational or page-level figures.",
+   "updateNote": "41 pages share the company-stats block: 3,800+ customers and $5B transactions processed annually. /fr/commencer has its own tile, 3,800+ clients. The other Stats-Set modules are edited per page and currently carry operational or page-level figures.",
    "rebuild": "Sanity singleton — one set of values, used by every page.",
    "figma": [
     {
@@ -2568,9 +2618,9 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "3,500+ customers",
+       "value": "The platform powering 3,800+ thriving attractions Trusted by over 3,800+ venues",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
        "action": ""
       },
       {
@@ -2590,9 +2640,9 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "3,500+ customers",
+       "value": "eliminate bottlenecks Trusted by over 3,800+ venues worldwide Convenience for guests & staff alike",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
        "action": ""
       },
       {
@@ -2612,9 +2662,9 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "3,500+ customers",
+       "value": "integrated tech Trusted by over 3,800+ venues worldwide Keep your venue running smoothly Sell",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
        "action": ""
       },
       {
@@ -2634,9 +2684,9 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "3,500+ customers",
+       "value": "campaigns Trusted by over 3,800+ venues worldwide Increase team efficiency through",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
        "action": ""
       },
       {
@@ -2656,9 +2706,9 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "3,500+ customers",
+       "value": "guest by bundling products Trusted by over 3,800+ venues worldwide Packages allow guests to experience more",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
        "action": ""
       },
       {
@@ -2693,9 +2743,9 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "3,500+ customers",
+       "value": "help operators do just that. 300 team members 3,800+ customers 24/7 global support 8M bookings per month 165M",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
        "action": ""
       },
       {
@@ -2715,9 +2765,9 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "3,500+ customers",
+       "value": "capacity management Trusted by over 3,800+ venues worldwide Control crowds with capacity limits",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
        "action": ""
       },
       {
@@ -2737,9 +2787,9 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "3,500+ customers",
+       "value": "fobs, and wristbands Trusted by over 3,800+ venues worldwide Simplify kids’ spending with preloaded",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
        "action": ""
       },
       {
@@ -2759,9 +2809,9 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "3,500+ customers",
+       "value": "guests are searching Trusted by over 3,800+ venues worldwide Reach out-of-town visitors where they",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
        "action": ""
       },
       {
@@ -2781,9 +2831,9 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "3,500+ customers",
+       "value": "waiver software Trusted by over 3,800+ venues worldwide Save time at check-in and keep the line",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
        "action": ""
       },
       {
@@ -2818,9 +2868,9 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "3,500+ customers",
+       "value": "display screens Trusted by over 3,800+ venues worldwide Real-time efficiency Automate",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
        "action": ""
       },
       {
@@ -2855,9 +2905,9 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "3,500+ customers",
+       "value": "with digital gift cards Trusted by over 3,800+ venues worldwide Deliver a superior experience with",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
        "action": ""
       },
       {
@@ -2877,9 +2927,9 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "3,500+ customers",
+       "value": "and drive new revenue Trusted by over 3,800+ venues worldwide Tap into Groupon's expansive audience",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
        "action": ""
       },
       {
@@ -2899,9 +2949,9 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "3,500+ customers",
+       "value": "more convenient way to pay Trusted by over 3,800+ venues worldwide Increase guest spend and time spent at",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
        "action": ""
       },
       {
@@ -2921,9 +2971,9 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "3,500+ customers",
+       "value": "Effortless arcade operations Trusted by over 3,800+ venues worldwide Save time with integrated technology",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
        "action": ""
       },
       {
@@ -2943,9 +2993,9 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "3,500+ customers",
+       "value": "manage stock with ease Trusted by over 3,800+ venues worldwide Sell stock in just a few clicks Save",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
        "action": ""
       },
       {
@@ -2965,9 +3015,9 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "3 500+ clients",
+       "value": "CHOISISSENT ROLLER Plébiscité par plus de 3 800 sites dans le monde Faites avancer tous vos sites sur la",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
        "action": ""
       },
       {
@@ -3002,9 +3052,9 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "3,500+ customers",
+       "value": "keeps guests coming back Trusted by over 3,800+ venues worldwide Turn memberships into predictable,",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
        "action": ""
       },
       {
@@ -3024,9 +3074,9 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "3,500+ customers",
+       "value": "from your mobile device Trusted by over 3,800+ venues worldwide Speed up entry for large crowds",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
        "action": ""
       },
       {
@@ -3046,9 +3096,9 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "3,500+ customers",
+       "value": "Profit is on the menu Trusted by over 3,800+ venues worldwide A recipe for success Guests spend",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
        "action": ""
       },
       {
@@ -3068,9 +3118,9 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "3,500+ customers",
+       "value": "managing multiple venues Trusted by over 3,800+ venues worldwide Easily share your products and schedules",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
        "action": ""
       },
       {
@@ -3090,9 +3140,9 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "3,500+ customers",
+       "value": "actually want to use Trusted by over 3,800+ venues worldwide Reduce cart abandonment & increase",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
        "action": ""
       },
       {
@@ -3112,9 +3162,9 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "3,500+ customers",
+       "value": "software made easy Trusted by over 3,800+ venues worldwide Reduce time spent booking a party by 30%",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
        "action": ""
       },
       {
@@ -3134,9 +3184,9 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "3,500+ customers",
+       "value": "in-venue and online Trusted by over 3,800+ venues worldwide Increase conversion by letting guests",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
        "action": ""
       },
       {
@@ -3156,9 +3206,9 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "3,500+ customers",
+       "value": "modern playcenter POS system Trusted by over 3,800+ venues worldwide Discover the benefits of a modern POS",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
        "action": ""
       },
       {
@@ -3178,9 +3228,9 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "3,500+ customers",
+       "value": "faster business decisions Trusted by over 3,800+ venues worldwide Access your data anytime from anywhere",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
        "action": ""
       },
       {
@@ -3200,9 +3250,9 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "3,500+ customers",
+       "value": "with point of sale Trusted by over 3,800+ venues worldwide Keep your attraction's lines flowing and",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
        "action": ""
       },
       {
@@ -3237,9 +3287,9 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "3,500+ customers",
+       "value": "stronger performance Trusted by over 3,800+ venues worldwide Make pricing your quiet achiever",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
        "action": ""
       },
       {
@@ -3259,9 +3309,9 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "3,500+ customers",
+       "value": "simple printer management Trusted by over 3,800+ venues worldwide Send orders straight to the kitchen",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
        "action": ""
       },
       {
@@ -3281,9 +3331,9 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "3,500+ customers",
+       "value": "ROLLER’s cloud-based platform Trusted by over 3,800+ venues worldwide Streamline operations with plug-and-play",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
        "action": ""
       },
       {
@@ -3303,9 +3353,9 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "3,500+ customers",
+       "value": "like part of your team Trusted by over 3,800+ venues worldwide Take action in moments Benchmarks",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
        "action": ""
       },
       {
@@ -3325,9 +3375,9 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "3,500+ customers",
+       "value": "help operators do just that. 300 team members 3,800+ customers 24/7 global support 8M bookings per month 165M",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
        "action": ""
       },
       {
@@ -3377,9 +3427,9 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "3,500+ customers",
+       "value": "managing your whole team Trusted by over 3,800+ venues worldwide Customize system access Added controls",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
        "action": ""
       },
       {
@@ -3414,9 +3464,9 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "3,500+ customers",
+       "value": "actual sales data Trusted by over 3,800+ venues worldwide Build better rosters automatically",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
        "action": ""
       },
       {
@@ -3436,9 +3486,9 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "3,500+ customers",
+       "value": "ticketing kiosks Trusted by over 3,800+ venues worldwide Increase guest spend with intuitive",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
        "action": ""
       },
       {
@@ -3458,9 +3508,9 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "3,500+ customers",
+       "value": "your trampoline park Trusted by over 3,800+ venues worldwide Upgrade to an all-in-one solution",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
        "action": ""
       },
       {
@@ -3480,9 +3530,9 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "3,500+ customers",
+       "value": "ticketing software Trusted by over 3,800+ venues worldwide Key features and functionalities",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
        "action": ""
       },
       {
@@ -3502,9 +3552,9 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "3,500+ customers",
+       "value": "guest experiences Trusted by over 3,800+ venues worldwide Boost online sales and maximize basket",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
        "action": ""
       },
       {
@@ -3524,9 +3574,9 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "3,500+ customers",
+       "value": "park ticketing software Trusted by over 3,800+ venues worldwide Key features of our wake park ticketing",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
        "action": ""
       },
       {
@@ -3546,9 +3596,9 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "3,500+ customers",
+       "value": "actual sales data Trusted by over 3,800+ venues worldwide Build better rosters automatically",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
        "action": ""
       },
       {
@@ -3568,9 +3618,9 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "3,500+ customers",
+       "value": "into one tool Trusted by over 3,800+ venues worldwide Optimize stock between multiple outlets",
        "status": "ok",
-       "reason": "Matches 3,500+",
+       "reason": "Matches 3,800+",
        "action": ""
       },
       {
@@ -3704,19 +3754,185 @@ window.BRAND_NUMBERS = {
    "moduleId": null,
    "updateWhere": "Each post in the HubSpot blog editor",
    "updateEffort": "each",
-   "updateNote": "756 blog posts were checked. 0 state a brand figure, and they match 3,500+ or $5B. Amounts that are not the venue count or the transactions figure were left out.",
+   "updateNote": "756 blog posts were checked. 11 state a brand figure, and they match ${VENUES} or $5B. Amounts that are not the venue count or the transactions figure were left out.",
    "rebuild": "Blog copy stays in HubSpot until the site moves. Each post is its own edit.",
    "figma": [],
-   "pageCount": 0,
+   "pageCount": 11,
    "statusCounts": {
-    "ok": 0,
-    "context": 0,
+    "ok": 1,
+    "context": 10,
     "unverified": 0,
     "review": 0,
     "drift": 0
    },
    "attention": 0,
-   "pages": []
+   "pages": [
+    {
+     "title": "5 Key Online Checkout Insights from the 2026 Benchmark Report",
+     "href": "https://www.roller.software/blog/5-key-online-checkout-insights-2026-benchmark-report",
+     "display": "roller.software/blog/5-key-online-checkout-insights-2026-benchmark-report",
+     "numbers": [
+      {
+       "kind": "venue",
+       "value": "thousands of data points across more than 3,800+ venues worldwide, is full of trends and takeaways that show",
+       "status": "context",
+       "reason": "Accepted by the site owner, 23 December 2026",
+       "action": ""
+      }
+     ],
+     "status": "context"
+    },
+    {
+     "title": "A Special Announcement: Celebrating 2,000 Customers!",
+     "href": "https://www.roller.software/blog/a-special-announcement-celebrating-2000-customers",
+     "display": "roller.software/blog/a-special-announcement-celebrating-2000-customers",
+     "numbers": [
+      {
+       "kind": "venue",
+       "value": "A Special Announcement: Celebrating 2,000 Customers! --> ) - Hydrates inert scripts after: 1) HubSpot",
+       "status": "context",
+       "reason": "Dated history",
+       "action": ""
+      }
+     ],
+     "status": "context"
+    },
+    {
+     "title": "Acquisition strengthens European and USA presence, adds deep CRM platform expertise, and accelerates innovation for venue operators worldwide",
+     "href": "https://www.roller.software/blog/roller-acquires-booknow-software",
+     "display": "roller.software/blog/roller-acquires-booknow-software",
+     "numbers": [
+      {
+       "kind": "venue",
+       "value": "a global category leader trusted by over 3,800 venues in more than 30 countries. ROLLER’s reputation for",
+       "status": "context",
+       "reason": "Accepted by the site owner, 23 December 2026",
+       "action": ""
+      }
+     ],
+     "status": "context"
+    },
+    {
+     "title": "How to Choose a Payment Processing Solution",
+     "href": "https://www.roller.software/blog/how-to-choose-a-payment-processing-solution",
+     "display": "roller.software/blog/how-to-choose-a-payment-processing-solution",
+     "numbers": [
+      {
+       "kind": "venue",
+       "value": "100 employees worldwide. Currently, over 3,800 venues use ROLLER to market, sell and manage their",
+       "status": "ok",
+       "reason": "Matches 3,500+",
+       "action": ""
+      }
+     ],
+     "status": "ok"
+    },
+    {
+     "title": "Insights From Our Webinar with Slick City's Bron Launsby",
+     "href": "https://www.roller.software/blog/scaling-success-slick-city-webinar",
+     "display": "roller.software/blog/scaling-success-slick-city-webinar",
+     "numbers": [
+      {
+       "kind": "venue",
+       "value": "grown it into a global company with over 2,000 customers . In this webinar, Luke facilitated a deep dive",
+       "status": "context",
+       "reason": "Dated history",
+       "action": ""
+      }
+     ],
+     "status": "context"
+    },
+    {
+     "title": "Membership Insights from the 2026 Benchmark Report",
+     "href": "https://www.roller.software/blog/membership-insights-2026-benchmark-report",
+     "display": "roller.software/blog/membership-insights-2026-benchmark-report",
+     "numbers": [
+      {
+       "kind": "venue",
+       "value": "thousands of data points across more than 3,800+ venues worldwide, reveals clear trends around membership",
+       "status": "context",
+       "reason": "Accepted by the site owner, 23 December 2026",
+       "action": ""
+      }
+     ],
+     "status": "context"
+    },
+    {
+     "title": "Party Insights from the 2026 Attractions Industry Benchmark Report",
+     "href": "https://www.roller.software/blog/party-insights-2026-benchmark-report",
+     "display": "roller.software/blog/party-insights-2026-benchmark-report",
+     "numbers": [
+      {
+       "kind": "venue",
+       "value": "thousands of data points across more than 3,800+ venues worldwide, reveals several clear trends around party",
+       "status": "context",
+       "reason": "Accepted by the site owner, 23 December 2026",
+       "action": ""
+      }
+     ],
+     "status": "context"
+    },
+    {
+     "title": "Payment Insights from the 2026 Benchmark Report",
+     "href": "https://www.roller.software/blog/payment-insights-2026-benchmark-report",
+     "display": "roller.software/blog/payment-insights-2026-benchmark-report",
+     "numbers": [
+      {
+       "kind": "venue",
+       "value": "thousands of data points from more than 3,800+ venues worldwide. The report reveals major shifts in how",
+       "status": "context",
+       "reason": "Accepted by the site owner, 23 December 2026",
+       "action": ""
+      }
+     ],
+     "status": "context"
+    },
+    {
+     "title": "ROLLER Features on the 2025 Capterra Shortlist",
+     "href": "https://www.roller.software/blog/roller-features-on-the-2025-capterra-shortlist",
+     "display": "roller.software/blog/roller-features-on-the-2025-capterra-shortlist",
+     "numbers": [
+      {
+       "kind": "venue",
+       "value": "of over 4.5 stars, ROLLER is trusted by 3,800+ operators worldwide to drive their growth. Built for",
+       "status": "context",
+       "reason": "Accepted by the site owner, 23 December 2026",
+       "action": ""
+      }
+     ],
+     "status": "context"
+    },
+    {
+     "title": "ROLLER raises growth capital to invest in helping customers grow",
+     "href": "https://www.roller.software/blog/2023-funding-round",
+     "display": "roller.software/blog/2023-funding-round",
+     "numbers": [
+      {
+       "kind": "venue",
+       "value": "it is extremely rewarding. With over 3,800 amazing customers worldwide and hundreds of millions of",
+       "status": "context",
+       "reason": "Accepted by the site owner, 23 December 2026",
+       "action": ""
+      }
+     ],
+     "status": "context"
+    },
+    {
+     "title": "ROLLER secures US$50M to accelerate innovation and customer growth",
+     "href": "https://www.roller.software/blog/2025-funding-round",
+     "display": "roller.software/blog/2025-funding-round",
+     "numbers": [
+      {
+       "kind": "venue",
+       "value": "experiences. Today, with over 3,800+ venues across 30 countries, that purpose feels more alive",
+       "status": "context",
+       "reason": "Accepted by the site owner, 23 December 2026",
+       "action": ""
+      }
+     ],
+     "status": "context"
+    }
+   ]
   }
  ]
 };

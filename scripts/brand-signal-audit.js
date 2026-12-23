@@ -24,8 +24,58 @@ const DATA_FILE = path.join(ROOT, "brand-numbers.data.js");
 const REPORT_FILE = path.join(ROOT, "brand-numbers-audit-report.json");
 const dryRun = process.argv.includes("--dry-run");
 
-const ON_BRAND = /(?<![\d$])3[\s,.]?500\+?(?![\d,])/;
-const RETIRED = /(?<![\d$])(3[\s,.]?000|2[\s,.]?600|2[\s,.]?300)\+?(?![\d,])/gi;
+const VENUES = "3,800+";
+const ON_BRAND = /(?<![\d$,.])3[\s,.]?800\+?(?![\d,])/;
+const RETIRED_COUNTS = ["3,500", "3,000", "2,600", "2,500", "2,300", "2,200", "2,000", "1,400", "1,000"];
+const RETIRED = new RegExp(`(?<![\\d$,.])(${RETIRED_COUNTS.map((n) => n.replace(",", "[\\s,.]?")).join("|")})\\+?(?![\\d,]|s\\b|\\s+(?:parents|guests))`, "gi");
+
+// From the venue count audit of 22 December 2026.
+// Dated history keeps the number it was published with.
+const DATED_HISTORY = [
+  "/blog/roller-acquires-booknow-software",
+  "/blog/roller-features-on-the-2025-capterra-shortlist",
+  "/blog/scaling-success-slick-city-webinar",
+  "/blog/a-special-announcement-celebrating-2000-customers",
+  "/blog/2023-funding-round",
+  "/2025-roll-up-year-in-review",
+  "/2024-rollup",
+  "/2023-rollup"
+];
+const LAUNCHES = "Counts launched venues, not customers. The services team needs to confirm the figure.";
+const BENCHMARK = "Benchmark figure is a research sample. Check HubSpot revision history and restore the original number.";
+const OVERWRITTEN = "Dated post that now shows today's count. Check HubSpot revision history and restore the original number.";
+const NEEDS_CALL = {
+  "/blog/roller-acquires-booknow-software": OVERWRITTEN,
+  "/blog/roller-features-on-the-2025-capterra-shortlist": OVERWRITTEN,
+  "/blog/2023-funding-round": OVERWRITTEN,
+  "/blog/2025-funding-round": "Dated October 2025 announcement; the investor release says 3,000+. Check HubSpot revision history.",
+  "/blog/party-insights-2026-benchmark-report": BENCHMARK,
+  "/blog/membership-insights-2026-benchmark-report": BENCHMARK,
+  "/blog/5-key-online-checkout-insights-2026-benchmark-report": BENCHMARK,
+  "/blog/payment-insights-2026-benchmark-report": BENCHMARK,
+  "/professional-services": LAUNCHES,
+  "/professional-services/implementation": LAUNCHES
+};
+// Accepted as on brand by the site owner on 23 December 2026. Kept on record, not counted against the brand.
+const ACCEPTED = ["/pricing-legacy", ...Object.keys(NEEDS_CALL)];
+const ACCEPTED_REASON = "Accepted by the site owner, 23 December 2026";
+// Published, but not in the sitemap.
+const UNLISTED = ["/pricing-legacy", "/pricing-sales-legacy"];
+const HUBSPOT_IDS = {
+  "/solutions/enterprise": "371559079182",
+  "/solutions/multi-venue": "371551818330",
+  "/features/payment-processing-software": "290058732850",
+  "/industries/skating-rink-software": "307511499820",
+  "/industries/climbing-gyms-software": "307080331039",
+  "/industries/wake-parks-management-software/ticketing-system": "282820148375",
+  "/industries/trampoline-parks-software/ticketing-software": "282821842849",
+  "/fr/commencer": "581792629907",
+  "/pricing-legacy": "417280722600",
+  "/pricing-sales-legacy": "461369927503"
+};
+function fixAction(path) {
+  return `Change it to ${VENUES}${HUBSPOT_IDS[path] ? ` (HubSpot page ${HUBSPOT_IDS[path]})` : ""}`;
+}
 const VENUE_WORD = /venues?|attractions?|clients?|customers?|sites?|parcs?|worldwide|monde/i;
 const MONEY = /(?<![\d])\$\s*([3-5])\s*(?:B|bn|billion)\b/gi;
 
@@ -61,9 +111,17 @@ function retiredMentions(text) {
   return out;
 }
 
+// Meta, social and schema copy is where old counts hide from a visual check.
+function hiddenText(html) {
+  const parts = [];
+  for (const m of String(html).matchAll(/<meta\b[^>]*\bcontent=("([^"]*)"|'([^']*)')/gi)) parts.push(m[2] || m[3] || "");
+  for (const m of String(html).matchAll(/<script[^>]*ld\+json[^>]*>([\s\S]*?)<\/script>/gi)) parts.push(m[1]);
+  return stripTags(parts.join(" \n "));
+}
+
 function onBrandVenueMentions(text) {
   const out = [];
-  const re = /(?<![\d$])3[\s,.]?500\+?(?![\d,])/gi;
+  const re = new RegExp(ON_BRAND.source, "g");
   let m;
   while ((m = re.exec(text))) {
     const before = text.slice(Math.max(0, m.index - 60), m.index);
@@ -120,6 +178,7 @@ function signalsOf(html) {
   return {
     title: pageTitle(html),
     text,
+    hidden: hiddenText(html),
     headings: headingsText(html),
     logos: logoHeadings(html)
   };
@@ -156,25 +215,17 @@ function applyLive(number, sig) {
   if (number.status !== "ok" && number.status !== "drift") return "left";
 
   if (number.kind === "venue") {
-    const source = sig.logos.length && /logo|Trusted by over 3/i.test(number.value || "")
-      ? sig.logos.join(" \n ")
-      : (sig.headings || sig.text);
-    const retired = retiredMentions(source);
-    if (!retired.length && source !== sig.text) {
-      const inHeadings = retiredMentions(sig.headings);
-      if (inHeadings.length && !/logo-set|Trusted by over 3/i.test(number.value || "")) {
-        setDrift(number, inHeadings[0], "Shows a retired venue count", "Change it to 3,500+");
-        return "drift";
-      }
-    }
-    if (retired.length) {
-      setDrift(number, retired[0], "Shows a retired venue count", "Change it to 3,500+");
-      return "drift";
-    }
-    const blob = `${sig.logos.join(" ")} ${sig.headings} ${sig.text}`;
-    if (ON_BRAND.test(blob)) {
-      setOk(number, "Matches 3,500+");
+    const source = sig.logoOnly ? sig.logos.join(" \n ") : `${sig.headings} \n ${sig.text}`;
+    const current = onBrandVenueMentions(source);
+    if (current.length) {
+      setOk(number, `Matches ${VENUES}`);
+      number.value = current[0].slice(0, 180);
       return "ok";
+    }
+    const retired = retiredMentions(source);
+    if (retired.length) {
+      setDrift(number, retired[0], "Shows a retired venue count", `Change it to ${VENUES}`);
+      return "drift";
     }
     return "left";
   }
@@ -201,6 +252,17 @@ function recompute(data, pagesAudited) {
   const counts = { ok: 0, context: 0, unverified: 0, review: 0, drift: 0 };
   const hrefs = new Set();
   let instances = 0;
+  for (const comp of data.components) {
+    for (const page of comp.pages) {
+      if (!ACCEPTED.includes(normPath(page.href))) continue;
+      for (const number of page.numbers || []) {
+        if (number.status !== "drift" && number.status !== "review") continue;
+        number.status = "context";
+        number.reason = ACCEPTED_REASON;
+        number.action = "";
+      }
+    }
+  }
   for (const comp of data.components) {
     const cc = { ok: 0, context: 0, unverified: 0, review: 0, drift: 0 };
     let attention = 0;
@@ -243,14 +305,17 @@ function recompute(data, pagesAudited) {
     if (truth.id === "venues") {
       const retired = new Set();
       for (const number of nums.filter((n) => n.status === "drift")) {
-        if (/3[\s,.]?000/.test(number.value || "")) retired.add("3,000");
-        if (/2[\s,.]?600/.test(number.value || "")) retired.add("2,600");
-        if (/2[\s,.]?300/.test(number.value || "")) retired.add("2,300");
+        for (const old of RETIRED_COUNTS) {
+          if (new RegExp(old.replace(",", "[\\s,.]?")).test(number.value || "")) retired.add(old);
+        }
       }
       truth.retiredFound = [...retired];
+      truth.value = VENUES;
+      truth.canonical = `Trusted by ${VENUES} venues worldwide`;
+      truth.retired = RETIRED_COUNTS;
       truth.blurb = truth.offBrand
-        ? `The current figure is 3,500+. ${truth.offBrand} live instance${truth.offBrand === 1 ? "" : "s"} still show a retired venue count.`
-        : "The current figure is 3,500+. Marketing pages and blog posts that cite the venue count match.";
+        ? `The current figure is ${VENUES}. ${truth.offBrand} live instance${truth.offBrand === 1 ? "" : "s"} still show a retired venue count.`
+        : `The current figure is ${VENUES}. Marketing pages and blog posts that cite the venue count match.`;
     } else {
       const retired = new Set();
       for (const number of nums.filter((n) => n.status === "drift")) {
@@ -287,10 +352,20 @@ function trackedPaths(data) {
   return paths;
 }
 
-function blogFigures(text) {
+function blogFigures(text, path) {
   const numbers = [];
-  const retired = retiredMentions(text);
-  const onBrand = onBrandVenueMentions(text);
+  let retired = retiredMentions(text);
+  let onBrand = onBrandVenueMentions(text);
+  if (NEEDS_CALL[path] && onBrand.length) {
+    numbers.push({ kind: "venue", value: onBrand[0].slice(0, 180), status: "review", reason: "May have been overwritten with today's count", action: NEEDS_CALL[path] });
+    onBrand = [];
+  }
+  if (DATED_HISTORY.includes(path) && retired.length) {
+    numbers.push({ kind: "venue", value: retired[0].slice(0, 180), status: "context", reason: "Dated history", action: "" });
+    retired = [];
+  }
+  // A post is only off brand for the old headline counts; smaller numbers are usually about something else.
+  retired = retired.filter((phrase) => /3[\s,.]?500|3[\s,.]?000|1[\s,.]?000 venues/.test(phrase));
   if (retired.length) {
     numbers.push({
       kind: "venue",
@@ -345,7 +420,8 @@ function addDriftPage(comp, url, title, phrase, kind, reason, action) {
     href,
     display: displayOf(href),
     numbers: [{ kind, value: phrase.slice(0, 180), status: "drift", reason, action }],
-    status: "drift"
+    status: "drift",
+    added: true
   });
 }
 
@@ -362,7 +438,7 @@ async function main() {
     for (const page of comp.pages) extras.push(page.href);
   }
   const byPath = new Map();
-  for (const url of [...locs, ...extras]) {
+  for (const url of [...locs, ...extras, ...UNLISTED]) {
     let key;
     try { key = normPath(url); } catch { continue; }
     if (!byPath.has(key)) byPath.set(key, url.startsWith("http") ? url : ORIGIN + key);
@@ -410,9 +486,8 @@ async function main() {
       if (comp.id === "ls") logosRead += live.sig.logos.length ? 1 : 0;
       for (const number of page.numbers || []) {
         const before = number.status;
-        const logoText = live.sig.logos.join(" \n ");
         const source = comp.id === "ls" && number.kind === "venue"
-          ? { ...live.sig, headings: logoText, text: logoText }
+          ? { ...live.sig, logoOnly: true }
           : live.sig;
         const result = applyLive(number, source);
         if (before !== "drift" && result === "drift") flippedDrift++;
@@ -422,28 +497,26 @@ async function main() {
   }
 
   const hc = component(data, "hc");
+  for (const page of hc.pages) {
+    page.numbers = (page.numbers || []).filter((n) => !(n.kind === "venue" && (n.status === "drift" || n.reason === ACCEPTED_REASON)));
+  }
+  hc.pages = hc.pages.filter((p) => p.numbers.length || !p.added);
   const blog = component(data, "blog");
   const ss = component(data, "ss");
   let added = 0;
   for (const page of fetched) {
     if (!page.sig || page.redirected || page.blog) continue;
-    const retired = retiredMentions(`${page.sig.headings} \n ${page.sig.text}`);
-    const covered = data.components.some((comp) => comp.pages.some((p) => {
-      if (normPath(p.href) !== page.path) return false;
-      return (p.numbers || []).some((n) => n.kind === "venue" && (n.status === "drift" || retired.some((phrase) => phrase.slice(0, 24) && (n.value || "").includes(phrase.slice(0, 24)))));
-    }));
-    const venueDest = page.blog ? blog : hc;
-    const alreadyThere = venueDest.pages.some((p) => normPath(p.href) === page.path);
-    if (retired.length && !covered && !alreadyThere) {
-      addDriftPage(
-        venueDest,
-        page.url,
-        page.title,
-        retired[0],
-        "venue",
-        "Shows a retired venue count",
-        "Change it to 3,500+"
-      );
+    const retired = retiredMentions(`${page.sig.headings} \n ${page.sig.text} \n ${page.sig.hidden}`);
+    const covered = data.components.some((comp) => comp.pages.some((p) =>
+      normPath(p.href) === page.path && (p.numbers || []).some((n) => n.kind === "venue" && n.status === "drift")));
+    const exempt = DATED_HISTORY.includes(page.path) || NEEDS_CALL[page.path] || page.blog;
+    if (retired.length && !covered && !exempt) {
+      const row = hc.pages.find((p) => normPath(p.href) === page.path);
+      if (row) {
+        row.numbers.push({ kind: "venue", value: retired[0].slice(0, 180), status: "drift", reason: "Shows a retired venue count", action: fixAction(page.path) });
+      } else {
+        addDriftPage(hc, page.url, page.title, retired[0], "venue", "Shows a retired venue count", fixAction(page.path));
+      }
       added++;
     }
     if (page.blog) continue;
@@ -456,11 +529,20 @@ async function main() {
     }
   }
 
+  for (const path of ["/professional-services", "/professional-services/implementation"]) {
+    const live = byLive.get(path);
+    const row = hc.pages.find((p) => normPath(p.href) === path);
+    const launched = live && retiredMentions(live.sig.text).find((phrase) => /1[\s,.]?000/.test(phrase));
+    if (!row || !launched) continue;
+    row.numbers = row.numbers.filter((n) => n.kind !== "venue");
+    row.numbers.push({ kind: "venue", value: launched.slice(0, 180), status: "review", reason: "Measures launches, not customers", action: LAUNCHES });
+  }
+
   const blogPosts = fetched.filter((p) => p.ok && !p.redirected && isBlogPost(p.path));
   const blogChecked = blogPosts.length;
   const kept = new Map(blog.pages.map((p) => [normPath(p.href), p]));
   blog.pages = blogPosts.flatMap((page) => {
-    const numbers = blogFigures(page.sig.text);
+    const numbers = blogFigures(`${page.sig.text} \n ${page.sig.hidden}`, page.path);
     if (!numbers.length) return [];
     const prev = kept.get(page.path);
     return [{
@@ -474,14 +556,14 @@ async function main() {
   blog.tagline = "Every blog post is checked. These are the ones that state a venue count or the transactions figure.";
   const citing = blog.pages.length;
   const blogOff = blog.pages.filter((p) => (p.numbers || []).some((n) => n.status === "drift")).length;
-  blog.updateNote = `${blogChecked} blog posts were checked. ${citing} state a brand figure${blogOff ? `, and ${blogOff} are off brand` : ", and they match 3,500+ or $5B"}. Amounts that are not the venue count or the transactions figure were left out.`;
+  blog.updateNote = `${blogChecked} blog posts were checked. ${citing} state a brand figure${blogOff ? `, and ${blogOff} are off brand` : ", and they match ${VENUES} or $5B"}. Amounts that are not the venue count or the transactions figure were left out.`;
 
   const ls = component(data, "ls");
   recompute(data, marketingOk.length);
   const lsDrift = ls.pages.filter((p) => (p.numbers || []).some((n) => n.status === "drift"));
   ls.updateNote = lsDrift.length
-    ? `${ls.pageCount} logo headings checked. ${lsDrift.length} no longer match 3,500+: ${lsDrift.map((p) => p.display).join(", ")}.`
-    : `One edit in the logo-set-global default changes the heading on the English pages. All ${ls.statusCounts.ok} logo headings that state a venue count match 3,500+, including the French heading on /fr/commencer. /iaapa-europe-2026 and /2026-wwa use the module for a partner heading and do not carry the venue count. /competitor/booknow-software redirects to the homepage.`;
+    ? `${ls.pageCount} logo headings checked. ${lsDrift.length} no longer match ${VENUES}: ${lsDrift.map((p) => p.display).join(", ")}.`
+    : `One edit in the logo-set-global default changes the heading on the English pages. All ${ls.statusCounts.ok} logo headings that state a venue count match ${VENUES}, including the French heading on /fr/commencer. /iaapa-europe-2026 and /2026-wwa use the module for a partner heading and do not carry the venue count. /competitor/booknow-software redirects to the homepage.`;
 
   const hcDrift = hc.pages.filter((p) => (p.numbers || []).some((n) => n.status === "drift"));
   if (hcDrift.length) {
@@ -490,6 +572,8 @@ async function main() {
     hc.updateNote = "Each of these pages is edited individually. None of the tracked headings show a retired venue count.";
   }
 
+  const ssComp = component(data, "ss");
+  ssComp.updateNote = (ssComp.updateNote || "").replace(/3,500\+|3 500\+/g, VENUES);
   data.scrapeDate = todayLong;
   assertConsistent(data);
 
@@ -497,7 +581,7 @@ async function main() {
   const revenue = data.sourceOfTruth.find((t) => t.id === "revenue");
   const report = {
     auditedAt: new Date().toISOString(),
-    method: "Live re-check of sitemap marketing pages, published pages already tracked by Brand Signal, and all blog posts, scored against 3,500+ venues and $5B transactions processed. Linked PDFs were not re-read.",
+    method: "Live re-check of sitemap marketing pages, published pages already tracked by Brand Signal, and all blog posts, scored against 3,800+ venues and $5B transactions processed. Linked PDFs were not re-read.",
     pagesRequested: urls.length,
     marketingPages: marketingOk.length,
     blogPagesChecked: blogChecked,

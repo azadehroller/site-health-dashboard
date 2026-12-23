@@ -1,8 +1,8 @@
 {
-  "auditedAt": "2026-12-23T00:03:25.909Z",
-  "method": "Live re-check of sitemap marketing pages, published pages already tracked by Brand Signal, and all blog posts, scored against 3,500+ venues and $5B transactions processed. Linked PDFs were not re-read.",
-  "pagesRequested": 923,
-  "marketingPages": 160,
+  "auditedAt": "2026-12-23T01:21:26.806Z",
+  "method": "Live re-check of sitemap marketing pages, published pages already tracked by Brand Signal, and all blog posts, scored against 3,800+ venues and $5B transactions processed. Linked PDFs were not re-read.",
+  "pagesRequested": 925,
+  "marketingPages": 162,
   "blogPagesChecked": 756,
   "fetchErrors": [],
   "flippedToOffBrand": 0,
@@ -10,8 +10,8 @@
   "newOffBrandPages": 0,
   "logoHeadingsRead": 89,
   "statusAfter": {
-    "ok": 192,
-    "context": 24,
+    "ok": 196,
+    "context": 36,
     "unverified": 37,
     "review": 0,
     "drift": 0
@@ -19,9 +19,9 @@
   "sourceOfTruth": [
     {
       "id": "venues",
-      "value": "3,500+",
-      "instances": 145,
-      "onBrand": 145,
+      "value": "3,800+",
+      "instances": 149,
+      "onBrand": 149,
       "offBrand": 0,
       "retiredFound": []
     },
