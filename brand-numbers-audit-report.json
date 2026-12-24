@@ -1,9 +1,9 @@
 {
-  "auditedAt": "2026-12-23T23:54:53.519Z",
+  "auditedAt": "2026-12-24T23:50:46.419Z",
   "method": "Live re-check of sitemap marketing pages, published pages already tracked by Brand Signal, and all blog posts, scored against 3,800+ venues and $5B transactions processed. Linked PDFs were not re-read.",
-  "pagesRequested": 925,
+  "pagesRequested": 926,
   "marketingPages": 162,
-  "blogPagesChecked": 756,
+  "blogPagesChecked": 757,
   "fetchErrors": [],
   "flippedToOffBrand": 0,
   "restoredToOnBrand": 0,

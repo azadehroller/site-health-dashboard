@@ -1,5 +1,5 @@
 window.BRAND_NUMBERS = {
- "scrapeDate": "24 December 2026",
+ "scrapeDate": "25 December 2026",
  "pagesAudited": 162,
  "pagesLiveChecked": 162,
  "pagesWithNumbers": 124,
@@ -1529,7 +1529,7 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "The platform powering 3,800+ thriving attractions Trusted by over 3,800+ venues",
+       "value": "The platform powering 3,800+ thriving attractions Roller’s Interactive Demo and",
        "status": "ok",
        "reason": "Matches 3,800+",
        "action": ""
@@ -2618,7 +2618,7 @@ window.BRAND_NUMBERS = {
      "numbers": [
       {
        "kind": "venue",
-       "value": "The platform powering 3,800+ thriving attractions Trusted by over 3,800+ venues",
+       "value": "The platform powering 3,800+ thriving attractions Roller’s Interactive Demo and",
        "status": "ok",
        "reason": "Matches 3,800+",
        "action": ""
@@ -3754,7 +3754,7 @@ window.BRAND_NUMBERS = {
    "moduleId": null,
    "updateWhere": "Each post in the HubSpot blog editor",
    "updateEffort": "each",
-   "updateNote": "756 blog posts were checked. 11 state a brand figure, and they match ${VENUES} or $5B. Amounts that are not the venue count or the transactions figure were left out.",
+   "updateNote": "757 blog posts were checked. 11 state a brand figure, and they match ${VENUES} or $5B. Amounts that are not the venue count or the transactions figure were left out.",
    "rebuild": "Blog copy stays in HubSpot until the site moves. Each post is its own edit.",
    "figma": [],
    "pageCount": 11,
